@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://poe-tool-auth.poe-tool-auth.workers.dev https://pob-trade-alert.poe-tool-auth.workers.dev http://localhost:8787 https://pobb.in https://api.pob.codes https://maxroll.gg https://poe.ninja https://pastebin.com https://rentry.co https://poedb.tw; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:">
+  <title>RKSA小工具</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand">RKSA小工具</div><!-- zhTW: KAI 12-08 改站名；第一行只放站名和大頁籤 -->
+  </header>
+  <div id="pobbar"><!-- zhTW: POB 專用的開檔存檔、Build 名稱、匯入匯出放第二行（KAI 12-08），只在 POB 頁顯示 -->
+    <div class="actions file-actions"><!-- zhTW: KAI 要放左邊 -->
+      <button id="btnOpen">開啟本機</button>
+      <button id="btnSave" disabled>儲存本機</button>
+      <button id="btnSaveAs" disabled>另存新檔</button>
+    </div>
+    <div id="buildTitle" class="build-title">
+      <span id="buildName">尚未開啟角色</span>
+      <span id="buildMeta" class="muted"></span>
+      <span id="unsavedMark" class="unsaved" hidden>未儲存</span>
+    </div>
+    <div class="actions">
+      <button id="btnImportCode">貼上匯入碼</button>
+      <button id="btnExportCode" disabled>複製匯出碼</button>
+    </div>
+  </div>
+
+  <div id="layout">
+    <aside id="sidebar">
+      <div id="statsEmpty" class="empty">開啟一個角色後，這裡會顯示數值。</div>
+      <div id="stats"></div>
+    </aside>
+
+    <main id="main">
+      <nav id="tabs">
+        <button class="tab active" data-tab="builds">我的 Build</button>
+        <button class="tab" data-tab="items" disabled>裝備</button>
+        <button class="tab" data-tab="tree" disabled>天賦樹</button>
+        <button class="tab" data-tab="skills" disabled>技能</button>
+        <button class="tab" data-tab="craft" disabled>製作</button>
+        <button class="tab" data-tab="config" disabled>設定</button>
+        <button class="tab" data-tab="calcs" disabled>計算</button>
+        <button class="tab" data-tab="compare" disabled>比較</button>
+        <button class="tab" data-tab="notes" disabled>筆記</button>
+        <button class="tab tab-right" data-tab="bossdrops">頭目掉落</button>
+        <button class="tab" data-tab="cards">命運卡</button>
+        <button class="tab" data-tab="legion">軍團珠寶</button><!-- zhTW: 軍團珠寶頁（KAI 12-09），入口在最上面的大頁籤 -->
+      </nav>
+
+      <section id="tab-builds" class="page">
+        <div class="page-head">
+          <h2>我的 Build</h2>
+          <input id="buildFilter" type="search" placeholder="搜尋名稱…">
+          <span id="buildFolder" class="muted small"></span>
+        </div>
+        <div id="buildList" class="build-list"></div>
+      </section>
+
+      <section id="tab-items" class="page" hidden></section>
+      <section id="tab-tree" class="page" hidden></section>
+      <section id="tab-skills" class="page" hidden></section>
+      <section id="tab-craft" class="page" hidden></section>
+      <section id="tab-config" class="page" hidden></section>
+      <section id="tab-calcs" class="page" hidden></section>
+      <section id="tab-compare" class="page" hidden></section>
+      <section id="tab-notes" class="page" hidden></section>
+      <section id="tab-bossdrops" class="page" hidden></section>
+      <section id="tab-cards" class="page" hidden></section>
+      <section id="tab-legion" class="page" hidden></section>
+    </main>
+  </div>
+
+  <footer id="statusbar">
+    <span id="status">啟動計算程序中…</span>
+    <span id="engineInfo" class="muted"></span>
+  </footer>
+
+  <dialog id="codeDialog">
+    <form method="dialog">
+      <h3>貼上匯入碼</h3>
+      <p class="muted small">貼上 POB 分享碼，或 maxroll、pobb.in、pob.codes、poe.ninja、pastebin 的網址。</p>
+      <textarea id="codeInput" rows="6" placeholder="eNrt…"></textarea>
+      <div class="dialog-actions">
+        <button value="cancel">取消</button>
+        <button id="codeOk" value="ok" class="primary">匯入</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" hidden></div>
+  <script src="codes.js"></script>
+  <script src="pob-web.js"></script>
+  <script src="colors.js"></script>
+  <script src="app.js"></script>
+  <script src="sites.js"></script>
+  <script src="items.js"></script>
+  <script src="optimize.js"></script>
+  <script src="itemcraft.js"></script>
+  <script src="itemmods.js"></script>
+  <script src="import.js"></script>
+  <script src="config.js"></script>
+  <script src="skills.js"></script>
+  <script src="tree.js"></script>
+  <script src="craft.js"></script>
+  <script src="bossdrops.js"></script>
+  <script src="cards.js"></script>
+  <script src="legion.js"></script>
+  <script src="compare.js"></script>
+  <script src="notes.js"></script>
+  <script src="tradealert.js"></script>
+  <script src="lootfilter.js"></script>
+  <script src="extguide.js"></script>
+  <script src="guildbuilds.js"></script>
+</body>
+</html>
