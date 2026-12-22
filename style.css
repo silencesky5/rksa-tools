@@ -597,3 +597,87 @@ body.site-other #topbar { justify-content: flex-start; }
 .item-actions { flex-wrap: wrap; } .item-actions button { white-space: nowrap; }
 #trPowerPanel .br-list th, #trPowerPanel .br-list td { white-space: nowrap; padding-left: 5px; padding-right: 5px; }
 #trPowerPanel .br-list td:nth-child(2) { white-space: normal; }
+
+/* zhTW: 天賦樹載入提示 */
+.tree-wait { position: absolute; inset: 0; display: grid; place-items: center; font-size: 16px; color: var(--muted); pointer-events: none; }
+
+/* ---------- 升級清單（首頁，KAI 12-22） ---------- */
+#tab-upgrade { padding: 0; }
+body.on-upgrade.no-build #sidebar { display: none; }
+.up-start { max-width: 640px; margin: 0 auto; padding: 9vh 20px 40px; }
+.up-start h2 { margin: 0 0 6px; font-size: 30px; line-height: 1.25; color: var(--text); }
+.up-start p { margin: 0 0 18px; font-size: 16px; color: var(--muted); }
+#upForm { display: flex; gap: 8px; }
+#upForm input { flex: 1; min-width: 0; font-size: 17px; padding: 10px 12px; }
+#upForm button { font-size: 16px; padding: 0 22px; }
+.up-alt { display: flex; gap: 8px; margin: 12px 0 30px; }
+.up-start h3 { margin: 0 0 8px; font-size: 14px; color: var(--gold); }
+.up-recent { display: flex; flex-direction: column; gap: 6px; }
+.up-recent button { text-align: left; padding: 9px 12px; }
+.up-head { background: #ecce4a; color: #241d08; }
+.up-title { padding: 18px 24px 16px; }
+.up-title strong { display: block; font-size: 26px; line-height: 1.3; }
+.up-title span { font-size: 14px; }
+.up-prog { height: 4px; background: #b3962a; }
+.up-prog i { display: block; height: 100%; background: #241d08; transition: width .2s; }
+.up-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 10px 24px; background: var(--panel); }
+.up-bar label { display: flex; align-items: center; gap: 6px; }
+.up-bar select { max-width: 220px; }
+.up-def { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 14px 24px 0; padding: 9px 14px; background: #40201b; color: #ffd6cc; border-radius: var(--radius); }
+.up-list { list-style: none; margin: 0; padding: 4px 24px 0; counter-reset: up; }
+.up-row { counter-increment: up; display: grid; grid-template-columns: 34px minmax(0, 1fr) 130px auto; gap: 2px 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.up-row::before { content: counter(up); font-size: 24px; font-weight: bold; color: var(--gold); text-align: center; }
+.up-what strong { font-size: 16px; }
+.up-what p { margin: 2px 0 0; line-height: 1.55; }
+.up-kind { margin-left: 10px; font-size: 12px; color: var(--muted); }
+.up-gain { text-align: right; }
+.up-gain b { display: block; font-size: 22px; color: #7fd08a; font-variant-numeric: tabular-nums; }
+.up-gain span { font-size: 12px; color: #e0a040; }
+.up-act { display: flex; gap: 6px; justify-content: flex-end; min-width: 150px; }
+.up-act button { white-space: nowrap; }
+.up-price, .up-row details { grid-column: 2 / -1; }
+.up-price { color: #ecce4a; }
+.up-row summary { cursor: pointer; color: var(--muted); font-size: 13px; width: max-content; }
+.up-row details p { margin: 6px 0; line-height: 1.6; }
+.up-row details label { display: block; padding: 2px 0; }
+.up-more { display: block; margin: 14px 24px 0; }
+#upNote { margin: 14px 24px 24px; line-height: 1.7; }
+
+/* 手機：選單列橫向捲動；左側數值移到頁面下方，升級清單頁不顯示 */
+@media (max-width: 800px) {
+  #topbar { padding: 6px 10px; gap: 10px; }
+  #topbar .brand { font-size: 14px; white-space: nowrap; }
+  #sites, #tabs { overflow-x: auto; scrollbar-width: none; min-width: 0; }
+  #sites button, #tabs .tab { white-space: nowrap; flex: none; }
+  #tabs { padding: 6px 8px 0; }
+  #tabs .tab { padding: 7px 12px; }
+  .tab-right { margin-left: 0; }
+  #pobbar { flex-wrap: wrap; gap: 6px; padding: 6px 10px; }
+  #pobbar .build-title { order: -1; flex-basis: 100%; }
+  #pobbar .actions { flex-wrap: wrap; }
+  #pobbar button { padding: 4px 9px; font-size: 13px; }
+  #layout { flex-direction: column; overflow-y: auto; }
+  #main { order: 0; flex: 1 0 auto; min-height: 75vh; }
+  #sidebar { order: 1; width: 100%; border-right: 0; border-top: 1px solid var(--line); overflow: visible; }
+  body.on-upgrade #sidebar { display: none; }
+  .page { overflow-x: auto; }
+  .page-head { flex-wrap: wrap; }
+  .masonry, .masonry.wide { column-width: auto; column-count: 1; }
+  .page.tree-page { height: 75vh; }
+  dialog, dialog.wide { max-width: calc(100vw - 16px); }
+  .items-layout, .skills-layout, .craft-layout, .cmp-layout, .bd-layout, .notes-layout { grid-template-columns: minmax(0, 1fr); }
+  .item-detail, .group-detail { position: static; }
+  .tw-row { flex-wrap: wrap; }
+  .up-start { padding-top: 32px; }
+  .up-start h2 { font-size: 25px; }
+  .up-title { padding: 14px 16px 12px; }
+  .up-title strong { font-size: 21px; }
+  .up-bar { padding: 10px 16px; }
+  .up-def { margin: 12px 16px 0; }
+  .up-list { padding: 0 16px; }
+  .up-row { grid-template-columns: 24px minmax(0, 1fr) auto; gap: 6px 10px; align-items: start; }
+  .up-row::before { font-size: 20px; }
+  .up-kind { display: block; margin: 0; }
+  .up-act { grid-column: 2 / -1; justify-content: flex-start; }
+  .up-act button { padding: 8px 14px; }
+}

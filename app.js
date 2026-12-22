@@ -62,7 +62,7 @@
     $('btnSave').disabled = !has;
     $('btnSaveAs').disabled = !has;
     $('btnExportCode').disabled = !has;
-    document.querySelectorAll('#tabs .tab:not([data-tab="builds"]):not([data-tab="bossdrops"]):not([data-tab="cards"]):not([data-tab="legion"])').forEach((b) => { b.disabled = !has; });
+    document.querySelectorAll('#tabs .tab:not([data-tab="upgrade"]):not([data-tab="builds"]):not([data-tab="bossdrops"]):not([data-tab="cards"]):not([data-tab="legion"])').forEach((b) => { b.disabled = !has; });
     document.title = info ? info.name + ' - RKSA小工具' : 'RKSA小工具';
   }
 

@@ -18,7 +18,7 @@
   nav.innerHTML = SITES.map((s) => `<button class="site${s.id === 'pob' ? ' active' : ''}" data-site="${s.id}">${s.label}</button>`).join('');
   document.querySelector('#topbar .brand').after(nav);
 
-  let lastPobTab = 'builds';
+  let lastPobTab = 'upgrade';
   const subTab = (id) => document.querySelector(`#tabs .tab[data-tab="${id}"]`);
 
   function mark(site) {
@@ -31,7 +31,7 @@
     if (!b) return;
     const site = b.dataset.site;
     let t = subTab(site === 'pob' ? lastPobTab : site);
-    if (site === 'pob' && (!t || t.disabled)) t = subTab('builds');
+    if (site === 'pob' && (!t || t.disabled)) t = subTab('upgrade');
     if (t) t.click();
   });
 

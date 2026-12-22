@@ -2,6 +2,7 @@
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://poe-tool-auth.poe-tool-auth.workers.dev https://pob-trade-alert.poe-tool-auth.workers.dev http://localhost:8787 https://pobb.in https://api.pob.codes https://maxroll.gg https://poe.ninja https://pastebin.com https://rentry.co https://poedb.tw; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:">
   <title>RKSA小工具</title>
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -39,7 +40,8 @@
 
     <main id="main">
       <nav id="tabs">
-        <button class="tab active" data-tab="builds">我的 Build</button>
+        <button class="tab active" data-tab="upgrade">升級清單</button><!-- zhTW: 首頁（KAI 12-22 選 B） -->
+        <button class="tab" data-tab="builds">我的 Build</button>
         <button class="tab" data-tab="items" disabled>裝備</button>
         <button class="tab" data-tab="tree" disabled>天賦樹</button>
         <button class="tab" data-tab="skills" disabled>技能</button>
@@ -53,7 +55,8 @@
         <button class="tab" data-tab="legion">軍團珠寶</button><!-- zhTW: 軍團珠寶頁（KAI 12-09），入口在最上面的大頁籤 -->
       </nav>
 
-      <section id="tab-builds" class="page">
+      <section id="tab-upgrade" class="page"></section>
+      <section id="tab-builds" class="page" hidden>
         <div class="page-head">
           <h2>我的 Build</h2>
           <button id="btnNewBuild" class="primary">新建 Build</button>
@@ -116,6 +119,7 @@
   <script defer src="legion.js"></script>
   <script defer src="compare.js"></script>
   <script defer src="notes.js"></script>
+  <script defer src="upgrade.js"></script>
   <script defer src="tradealert.js"></script>
   <script defer src="lootfilter.js"></script>
   <script defer src="extguide.js"></script>

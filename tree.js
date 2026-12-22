@@ -107,7 +107,12 @@
   }
 
   async function loadData() {
-    st.data = await App.call('tree.data');
+    // zhTW: 第一次讀天賦樹要好幾秒，先顯示提示，不要一片黑
+    const wait = document.createElement('div');
+    wait.className = 'tree-wait';
+    wait.textContent = '載入天賦樹中，第一次會久一點…';
+    canvas.parentElement.appendChild(wait);
+    try { st.data = await App.call('tree.data'); } finally { wait.remove(); }
     buildIndex();
   }
   async function loadState() {

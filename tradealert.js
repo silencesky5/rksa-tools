@@ -1198,5 +1198,15 @@
   // 網址 #市集提醒 直接打開這頁
   if (/^#(市集提醒|alerts)$/i.test(decodeURIComponent(location.hash))) setTimeout(() => tabBtn.click(), 0);
 
-  window.TradeAlert = { buildQuery, decodeTradeUrl, loadItems };
+  // zhTW: 升級清單（ui/app/upgrade.js）用：查價、聯盟、寶石的市集名稱、把搜尋條件變成台服市集網址
+  async function tradeUrl(league, query) {
+    const gz = new Blob([JSON.stringify(query)]).stream().pipeThrough(new CompressionStream('gzip'));
+    const bytes = new Uint8Array(await new Response(gz).arrayBuffer());
+    let s = '';
+    bytes.forEach((b) => { s += String.fromCharCode(b); });
+    return `https://pathofexile.tw/trade/search/${encodeURIComponent(league)}/${btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')}`;
+  }
+  const preview = (league, query) => api('POST', '/trade/preview', { league, query });
+  const leagues = () => api('GET', '/trade/leagues').then((r) => r.leagues);
+  window.TradeAlert = { buildQuery, decodeTradeUrl, loadItems, tradeUrl, preview, leagues };
 })();
