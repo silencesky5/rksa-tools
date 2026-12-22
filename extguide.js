@@ -1,11 +1,11 @@
-// RKSA小工具 網頁版：沒裝 Chrome 擴充功能（web/extension）時的提醒與安裝導引（KAI 12-08）
+// RKSA小工具 網頁版：沒裝 Chrome 擴充功能（web/extension）時的提醒與安裝導引（站長 12-08）
 // - 開網頁右下角提示一次（按「不再顯示」後不再出現）
 // - 「匯入台服角色」視窗、「市集提醒」頁上方各一條提示
 // 擴充裝好時 bridge.js 會在 <html> 設 data-pob-alert-ext，這裡就什麼都不做。
 (function () {
   const ZIP = 'rksa-extension.zip';
   const hasExt = () => !!document.documentElement.dataset.pobAlertExt;
-  // zhTW: tradealert.js 叫擴充沒回應時設 data-pob-alert-ext-dead（KAI 12-09：市集提醒頁上方導引按鈕）
+  // zhTW: tradealert.js 叫擴充沒回應時設 data-pob-alert-ext-dead（站長 12-09：市集提醒頁上方導引按鈕）
   const extDead = () => !!document.documentElement.dataset.pobAlertExtDead;
   const isChromium = !!window.chrome && /Chrome|Edg\//.test(navigator.userAgent);
 

@@ -96,7 +96,7 @@
     await tryPanel();
   }
 
-  // zhTW 12-08（KAI：勾了之後左邊面板沒變）：勾選試穿時左側面板顯示全部換上後的數值，取消勾選或離開比較頁就還原
+  // zhTW 12-08（站長：勾了之後左邊面板沒變）：勾選試穿時左側面板顯示全部換上後的數值，取消勾選或離開比較頁就還原
   let panelTry = false;
   async function tryPanel() {
     if (st.checked.size) {
@@ -106,7 +106,7 @@
     if (panelTry) { panelTry = false; await App.refreshPanel(); }
   }
 
-  // zhTW 12-08（KAI：滑鼠移上去看裝備素質）：我的／對方的裝備名稱滑過就跳物品卡
+  // zhTW 12-08（站長：滑鼠移上去看裝備素質）：我的／對方的裝備名稱滑過就跳物品卡
   let hoverTimer = null;
   let hoverKey = null;
   function hoverBox() {

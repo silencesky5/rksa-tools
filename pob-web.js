@@ -107,7 +107,7 @@
       await store('readwrite', (s) => s.put({ path: file, xml, mtime: Date.now() }));
       return true;
     },
-    // zhTW: 刪除瀏覽器裡的存檔（KAI 12-08）
+    // zhTW: 刪除瀏覽器裡的存檔（站長 12-08）
     async deleteBuild(file) {
       await store('readwrite', (s) => s.delete(file));
       return true;

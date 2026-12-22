@@ -1,4 +1,4 @@
-// RKSA小工具 網頁版：公會 Build 分享（KAI 12-09）
+// RKSA小工具 網頁版：公會 Build 分享（站長 12-09）
 // 「我的 Build」頁下方：用 Discord 登入（限 RKSA 公會成員）→ 把目前的 Build 分享給公會、看／開啟公會成員分享的 Build。
 // 後端是 Poe-tool 的 Worker（poe-tool-auth）：GET/POST /builds、GET/DELETE /builds/<id>，登入用 /auth/login?client=web。
 // 分享的是 POB 匯出碼（快照），清單和匯出碼都要登入才拿得到。只在網頁版載入（web/build.js）。

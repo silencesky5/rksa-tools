@@ -1,4 +1,4 @@
-// zhTW: 命運卡查詢（KAI 12-08）：每張卡要幾張、換什麼、在哪些地圖掉。資料在 cards-data.js（ui/tools/cardsData.js 產生），第一次打開才載入。
+// zhTW: 命運卡查詢（站長 12-08）：每張卡要幾張、換什麼、在哪些地圖掉。資料在 cards-data.js（ui/tools/cardsData.js 產生），第一次打開才載入。
 (function () {
   const $ = (id) => document.getElementById(id);
   const page = $('tab-cards');

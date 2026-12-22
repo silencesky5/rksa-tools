@@ -1,4 +1,4 @@
-// zhTW: 軍團珠寶頁（KAI 12-09）：選珠寶、人名、號碼、插槽，在天賦樹上直接看範圍內每個天賦變成什麼；
+// zhTW: 軍團珠寶頁（站長 12-09）：選珠寶、人名、號碼、插槽，在天賦樹上直接看範圍內每個天賦變成什麼；
 // 反查：指定「範圍內必定出現什麼」，找出符合的號碼。計算都在 Lua（src/Api/MethodsLegion.lua），這裡只負責畫。
 (function () {
   const App = window.App;
@@ -182,7 +182,7 @@
     $('lgSocket').innerHTML = list.map((s) => `<option value="${s.id}"${s.id === want ? ' selected' : ''}>${s.legion ? '★' : ''}${esc(s.label)}${s.alloc ? '' : '（插槽還沒點）'}・會變動到 ${s.inRadiusAlloc} 個已點天賦（核心 ${s.inRadiusNotable || 0}、小 ${s.inRadiusAlloc - (s.inRadiusNotable || 0)}）${s.jewel ? '・裝著：' + esc(s.jewel) : ''}</option>`).join('');
   }
 
-  // ---------- 種類、人名：點按鈕跳出選擇面板（KAI 12-09） ----------
+  // ---------- 種類、人名：點按鈕跳出選擇面板（站長 12-09） ----------
   const ICON_BASE = 'https://webtw.poecdn.com/image/Art/2DItems/Jewels/';
   const ART = { 1: ['VaalCivilization'], 2: ['KaruiCivilization'], 3: ['MarakethCivilization'], 4: ['TemplarCivilization'], 5: ['EternalEmpireCivilization'], 6: ['KalguurCivilization', 'KalguuranCivilization'] };
   function jewelIcon(t, cls) {
@@ -254,7 +254,7 @@
   document.addEventListener('click', (e) => { if (!$('lgPick').hidden && !e.target.closest('#lgPick')) closePick(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('lgPick').hidden) closePick(); });
 
-  // 點的插槽已經裝軍團珠寶：左邊自動帶入種類、人名、號碼（KAI 12-09）
+  // 點的插槽已經裝軍團珠寶：左邊自動帶入種類、人名、號碼（站長 12-09）
   function takeSocketJewel() {
     const s = socketInfo(curSocket());
     const L = s && s.legion;
@@ -274,7 +274,7 @@
 
   // ---------- preview ----------
   let previewSeq = 0;
-  // 號碼超出範圍或不是 20 的倍數：自動校正到最近的合法號碼（KAI 12-09：輸入 1999 → 2000）
+  // 號碼超出範圍或不是 20 的倍數：自動校正到最近的合法號碼（站長 12-09：輸入 1999 → 2000）
   function clampSeed(t, v) {
     if (!Number.isFinite(v)) v = t.min;
     v = Math.min(t.max, Math.max(t.min, v));
@@ -498,7 +498,7 @@
     syncPicked();
   }
 
-  // ---------- 勾選號碼 → 市集提醒（KAI 12-09） ----------
+  // ---------- 勾選號碼 → 市集提醒（站長 12-09） ----------
   const ALERT_MAX = 40; // 一個市集搜尋放太多條件會被拒，先限制 40 個（號碼×人名）
   function alertFilterCount() {
     const t = st.info.types.find((x) => x.id === st.results.type);
@@ -755,7 +755,7 @@
     drawPing(s, dpr);
   }
 
-  // 右側清單點天賦：樹上那格出現紅圈，像雷達一樣往外擴散漸淡（KAI 12-09：大螢幕看不出點了哪個）
+  // 右側清單點天賦：樹上那格出現紅圈，像雷達一樣往外擴散漸淡（站長 12-09：大螢幕看不出點了哪個）
   const PING_MS = 2400, PING_WAVE = 800;
   function ping(n) { st.ping = { x: n.x, y: n.y, r: RADIUS[n.t] || 26, t0: performance.now() }; redraw(); }
   function drawPing(s, dpr) {
@@ -884,7 +884,7 @@
   new ResizeObserver(resize).observe(canvas.parentElement);
   document.addEventListener('tabshown', (e) => { if (e.detail === 'legion') load(false).catch((err) => App.toast('軍團珠寶頁載入失敗：' + err.message, true)); });
   App.onBuildChanged.push(() => { st.loadedFor = null; st.results = null; st.conds = []; renderResults(); if (!page.hidden) load(true); });
-  // ---------- 左右面板收合（KAI 12-09） ----------
+  // ---------- 左右面板收合（站長 12-09） ----------
   function applyFold() {
     const L = !!saved.foldL, Rr = !!saved.foldR;
     page.classList.toggle('lg-fold-l', L);

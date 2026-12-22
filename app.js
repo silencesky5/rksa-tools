@@ -75,7 +75,7 @@
     let html = '';
     const skills = panel.skills || [];
     state.mainSkills = skills;
-    // 上方五格摘要（合計 DPS、有效生命池、生命、能量護盾、魔力）KAI 說下面就看得到，拿掉了
+    // 上方五格摘要（合計 DPS、有效生命池、生命、能量護盾、魔力）站長 說下面就看得到，拿掉了
 
     // Groups: heading + its lines
     let open = false;
@@ -237,7 +237,7 @@
   }
 
   // ---------- open / save ----------
-  // zhTW: 開啟 Build 時的載入視窗（KAI 12-08）：分階段顯示進度，載完自動關掉
+  // zhTW: 開啟 Build 時的載入視窗（站長 12-08）：分階段顯示進度，載完自動關掉
   const LOAD_STEPS = ['準備計算程序', '讀取存檔', '載入並計算 Build', '更新左側數值', '更新目前頁面'];
   let engineReady = false;
   function loadingDialog(name) {

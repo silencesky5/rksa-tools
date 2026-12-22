@@ -34,7 +34,7 @@
   const mmHex = (c) => (MM_COLORS.find((x) => x[0] === c) || MM_COLORS[9])[2];
   const shapeSvg = (s, c, px) => `<svg class="lf-shape" width="${px || 18}" height="${px || 18}" viewBox="0 0 24 24"><g fill="${c}" stroke="#0008" stroke-width="1">${SHAPE_SVG[s] || ''}</g></svg>`;
 
-  // 樣式預設組（KAI 喜歡有顏色的按鈕）
+  // 樣式預設組（站長 喜歡有顏色的按鈕）
   const PRESETS = [
     { id: 'red', name: '頂級紅', s: { text: '#ffffff', border: '#ffffff', bg: '#c80000', bgA: 255, size: 45, sound: 6, vol: 300, icon: { size: 0, color: 'Red', shape: 'Star' }, beam: { color: 'Red', temp: false } } },
     { id: 'orange', name: '高價橘', s: { text: '#000000', border: '#000000', bg: '#ff8c00', bgA: 255, size: 42, sound: 1, vol: 300, icon: { size: 0, color: 'Orange', shape: 'Diamond' }, beam: { color: 'Orange', temp: false } } },
@@ -73,7 +73,7 @@
       sec: {
         mustShow: { on: true, style: preset('red'), list: [] },
         mustHide: { on: false, list: [] },
-        // 3.30 巫影密會（poedb.tw/tw/Version_3.30.0）新增的道具；KAI 要列最高價值
+        // 3.30 巫影密會（poedb.tw/tw/Version_3.30.0）新增的道具；站長 要列最高價值
         new330: { on: true, style: preset('red'), list: ["深淵綢帶", "獸獵綢帶", "反叛綢帶", "凋落綢帶", "裂痕綢帶", "探險綢帶", "穿越綢帶", "戰亂綢帶", "祭祀綢帶", "通牒綢帶", "磨損綢帶", "皇家面容", "阿法魯德壟罩晶石", "欺瞞精髓", "智慧之靈魂核心", "力量之靈魂核心", "技藝之靈魂核心", "易變之靈魂核心", "眾神聖器", "野性星盤", "永生星盤", "皇家星盤"] },
         // 3.30 新傳奇 11 件的底材（過濾器認不出傳奇名稱，只能「傳奇＋底材」）
         uniq330: { on: true, style: preset('red'), list: ["石化藥劑", "精製皮甲", "菌潮核心", "精緻之刃", "刺眼鉤", "魔性法杖", "審判長杖", "桃木魔盾", "無情之面", "暮光法衣", "骸骨之戒"] },
@@ -119,7 +119,7 @@
         flaskHide: { on: false, area: 68 },
         gearHide: { on: true, area: 68 },
         // 底材：rar＝套用的稀有度（n 白、m 藍、r 黃），ilMin/ilMax＝物品等級範圍（0＝不限）
-        // 頂級底材：各部位每種防禦／武器類型最頂的兩個（防具＝需求等級最高，物理武器＝基礎物理 DPS 最高，法術武器＝需求等級最高）；KAI：物等 84 以下都是垃圾
+        // 頂級底材：各部位每種防禦／武器類型最頂的兩個（防具＝需求等級最高，物理武器＝基礎物理 DPS 最高，法術武器＝需求等級最高）；站長：物等 84 以下都是垃圾
         baseS: { on: true, style: preset('red'), list: ["巨人殺手頭盔", "征服者的頭盔", "莊嚴皮盔", "灰熊皮盔", "巫妖之冠", "陽炎之冠", "鬧鬼戰盔", "征戰頭盔", "神聖之冠", "聖騎士之冠", "刑求面具", "遠古面具", "魔符皇冠", "魔符之冠", "皇家之鎧", "戰亂之鎧", "密教束衣", "星際皮甲", "暮光法衣", "夜織之袍", "征戰薄甲", "元帥鎧甲", "神聖鎖甲", "聖騎士長甲", "亡者護甲", "刑求束衣", "祭禮束衣", "貪婪鎧甲", "海獸護手", "先行者護手", "妖羽皮手套", "迷蹤手套", "術士手套", "哲人手套", "飛龍鱗護手", "龍蜥鱗護手", "聖騎士手套", "烈士手套", "魅影護手", "滲透者護手", "魔符護手", "魔符手環", "海獸脛甲", "硫磺鐵靴", "絲絨長靴", "風暴者短靴", "幻夢之尋便鞋", "哲人便鞋", "飛龍鱗長靴", "龍蜥鱗長靴", "聖騎士長靴", "烈士長靴", "魅影長靴", "滲透者長靴", "魔符短靴", "魔符長靴", "堅毅塔盾", "熱調塔盾", "冷調輕盾", "帝國輕盾", "調和魔盾", "巨人魔盾", "權貴圓盾", "祭者圓盾", "威能鳶盾", "厚裝鳶盾", "霸者刺盾", "鋼鏡刺盾", "始祖箭袋", "沉頓箭袋", "帝國戰爪", "刺眼鉤", "戰叉", "伏擊刺刃", "煉獄之刃", "惡魔短匕", "皇家之斧", "殘暴之斧", "堅錘", "聖約之錘", "惡魔權杖", "輪迴權杖", "軍團長劍", "夜語長劍", "寶飾細劍", "騎兵軍刀", "召喚法杖", "褻瀆法杖", "城塞戰弓", "漫遊之弓", "月蝕長杖", "蓄能長杖", "萬能長桿", "審判長杖", "卡魯巨斧", "瓦爾巨斧", "帝國重錘", "卡魯重錘", "瓦爾巨劍", "獅爪巨劍"], rar: 'nmr', ilMin: 84, ilMax: 0, hideLow: true },
         baseA: { on: true, style: preset('orange'), list: [], rar: 'nmr', ilMin: 82, ilMax: 0 },
         baseJunk: { on: true, list: [], rar: 'nm', ilMin: 0, ilMax: 0 },
@@ -266,7 +266,7 @@
     L.push(...block('六連', S.sixLink.on, ['LinkedSockets 6'], S.sixLink.style));
     L.push(...block('傳奇物品', S.unique.on, ['Rarity Unique'], S.unique.style));
     L.push(...block('影響力裝備', S.influence.on, ['HasInfluence Shaper Elder Crusader Redeemer Hunter Warlord'], S.influence.style));
-    // 3.28 起地圖改成通用的「地圖（階級 N）」，台服 Class == "異界地圖" 對不到（12-09 KAI 實測 T16 沒套樣式）；
+    // 3.28 起地圖改成通用的「地圖（階級 N）」，台服 Class == "異界地圖" 對不到（12-09 站長 實測 T16 沒套樣式）；
     // 市集清單裡名稱含「地圖」的只有 地圖／夢魘地圖／瓦爾多的地圖／塑界守護者地圖／瓦爾密殿地圖，用底材名稱部分比對
     const MAP_COND = 'BaseType "地圖"';
     if (S.mapHideBelow.on) L.push(...block(`地圖：T${S.mapHideBelow.tier} 以下隱藏`, false, [MAP_COND, `MapTier < ${S.mapHideBelow.tier | 0}`]));
@@ -566,7 +566,7 @@
       { k: 'cardTop', t: '重點命運卡', d: '想特別注意的卡，輸入名稱加入', list: true },
       { k: 'card', t: '其餘命運卡' },
     ] },
-    // 裝備與底材（2026-12-09 KAI 同意合併）：parts 是畫面上的段落，檔案裡也照這個先後
+    // 裝備與底材（2026-12-09 站長 同意合併）：parts 是畫面上的段落，檔案裡也照這個先後
     { title: '裝備與底材', color: '#c9a86a', base: true, parts: [
       { t: '① 一定顯示', d: '不管底材都顯示', keys: ['unique', 'sixLink', 'influence', 'jewel'] },
       { t: '② 好底材', d: '撿起來鑑定，出好詞可以賣；黃裝最醒目，白裝藍裝用稀有度按鈕決定要不要顯示', keys: ['baseS', 'baseA'], custom: true },

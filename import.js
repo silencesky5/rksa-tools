@@ -42,7 +42,7 @@
     if (e.extGuide && window.ExtGuide) $('twExtBtn').hidden = false;
   }
 
-  // zhTW: 記住讀過的帳號（KAI 12-09）：成功讀到角色清單就存，最新的在前，最多 20 個；下拉選單可點選或按 × 刪除
+  // zhTW: 記住讀過的帳號（站長 12-09）：成功讀到角色清單就存，最新的在前，最多 20 個；下拉選單可點選或按 × 刪除
   const HIST_KEY = 'twAccounts';
   function hist() { try { const a = JSON.parse(localStorage.getItem(HIST_KEY) || '[]'); return Array.isArray(a) ? a.filter((x) => typeof x === 'string') : []; } catch (e) { return []; } }
   function saveHist(a) { localStorage.setItem(HIST_KEY, JSON.stringify(a.slice(0, 20))); }
@@ -98,7 +98,7 @@
         const res = await App.call('import.tw.apply', { name, passive: data.passive, items: data.items, target: $('twCurrent').checked ? 'current' : 'new',
           clearJewels: !$('twCurrent').checked || $('twJewels').checked, clearItems: !$('twCurrent').checked || $('twItems').checked,
           clearSkills: !$('twCurrent').checked || $('twSkills').checked, ignoreWeaponSwap: $('twCurrent').checked && $('twNoSwap').checked });
-        // zhTW: 匯入成新 Build 也保留目前檔案，按「儲存本機」直接蓋掉匯入前開著的 Build（KAI 12-08）
+        // zhTW: 匯入成新 Build 也保留目前檔案，按「儲存本機」直接蓋掉匯入前開著的 Build（站長 12-08）
         await App.refreshPanel();
         return res;
       });

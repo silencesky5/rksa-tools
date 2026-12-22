@@ -10,7 +10,7 @@ self.addEventListener('push', (e) => {
     icon: d.icon || undefined,
     tag: d.tag || undefined,
     renotify: !!d.tag,
-    requireInteraction: false, // KAI：約 5 秒後自動收進通知中心
+    requireInteraction: false, // 站長：約 5 秒後自動收進通知中心
     data: { url: d.url || null },
   }));
 });

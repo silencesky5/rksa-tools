@@ -1,4 +1,4 @@
-// zhTW: 升級清單（POB 首頁，KAI 12-22 選的 B 版面）：貼帳號或開 Build，直接列出先改哪一件最有感
+// zhTW: 升級清單（POB 首頁，站長 12-22 選的 B 版面）：貼帳號或開 Build，直接列出先改哪一件最有感
 // 計算在 src/Api/MethodsUpgrade.lua（逐項試算，不改 Build）；查價與市集網址用 web/site/tradealert.js（桌面版沒有就不顯示）
 (function () {
   const App = window.App;

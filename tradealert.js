@@ -982,7 +982,7 @@
     }
   }
 
-  // ---------- zhTW: 歷史紀錄面板（KAI 12-09） ----------
+  // ---------- zhTW: 歷史紀錄面板（站長 12-09） ----------
   const hist = { id: null, data: null, range: 24, filter: 'all' };
   const RANGES = [[6, '6 小時'], [24, '24 小時'], [168, '7 天']];
   const median = (arr) => { if (!arr.length) return null; const a = [...arr].sort((x, y) => x - y); const m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };

@@ -191,7 +191,7 @@
     showItem(s.item ? s.item.id : 0, s.slot);
   });
 
-  // ---------- 自製下拉（zhTW 12-08，KAI：滑過選項時左側面板與右側小卡就顯示換上那件） ----------
+  // ---------- 自製下拉（zhTW 12-08，站長：滑過選項時左側面板與右側小卡就顯示換上那件） ----------
   const menu = { el: null, slot: null, previewed: false, timer: null };
   function openMenu(s, pick) {
     closeMenu();

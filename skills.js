@@ -121,7 +121,7 @@
     } while (r.busy);
   }
 
-  // zhTW: 注能輔助（KAI 12-08）：一件裝備只能一個，要先選欄位；來自裝備的技能組沒有
+  // zhTW: 注能輔助（站長 12-08）：一件裝備只能一個，要先選欄位；來自裝備的技能組沒有
   function imbuedHtml(g) {
     const im = g.imbued;
     if (!im) return '';
