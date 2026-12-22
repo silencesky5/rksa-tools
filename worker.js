@@ -2,7 +2,7 @@
 // Messages in:  { type: 'call', line }           (one JSON request line, same as pob-lua.exe stdin)
 // Messages out: { type: 'line', line } | { type: 'log', text } | { type: 'progress', text }
 /* global PobLua, importScripts */
-importScripts('pob-lua.js?v=ec09367f73');
+importScripts('pob-lua.js?v=8a4a62a4a6');
 
 const DATA = new URLSearchParams(self.location.search).get('game') === '2' ? 'data2' : 'data'; // 2 代 POB 的資料另外一包
 const post = (m) => self.postMessage(m);
@@ -40,8 +40,8 @@ function sendLines(text) {
   try {
     post({ type: 'progress', text: '下載計算資料…' });
     const [core, lazy] = await Promise.all([
-      gunzip(DATA + '/core.bin.gz?v=ec09367f73'),
-      fetch(DATA + '/lazy.json?v=ec09367f73').then((r) => r.json()),
+      gunzip(DATA + '/core.bin.gz?v=8a4a62a4a6'),
+      fetch(DATA + '/lazy.json?v=8a4a62a4a6').then((r) => r.json()),
     ]);
     const M = await PobLua({
       print: (t) => post({ type: 'log', text: t + '\n' }),
