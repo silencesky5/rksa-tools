@@ -1088,6 +1088,7 @@
     try {
       const r = await api('GET', '/alerts');
       alerts = r.alerts;
+      document.dispatchEvent(new CustomEvent('alertslisted'));
       // 擴充功能：查詢間隔依提醒數動態分配（整體每 gapSec 秒查 1 次）
       const n = r.alerts.length;
       const active = r.alerts.filter((a) => !a.paused).length;
@@ -1208,5 +1209,5 @@
   }
   const preview = (league, query) => api('POST', '/trade/preview', { league, query });
   const leagues = () => api('GET', '/trade/leagues').then((r) => r.leagues);
-  window.TradeAlert = { buildQuery, decodeTradeUrl, loadItems, tradeUrl, preview, leagues };
+  window.TradeAlert = { buildQuery, decodeTradeUrl, loadItems, tradeUrl, preview, leagues, api, extOn, ensureSubscribed, refreshList, baseUrl, page, tabBtn, alertPrice };
 })();
