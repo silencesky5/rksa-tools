@@ -26,7 +26,7 @@
 
   function startWorker() {
     ready = new Promise((r) => { readyResolve = r; });
-    worker = new Worker('worker.js?v=293cd54ba1');
+    worker = new Worker('worker.js?v=46027e4631');
     worker.onmessage = (e) => {
       const m = e.data;
       if (m.type === 'line') onLine(m.line);

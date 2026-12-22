@@ -1,4 +1,6 @@
 /* 亮色日系外觀：版面沿用 style.css，這裡只放亮色的造型 */
+/* 只給三款亮色用；「暗金」沿用 style.css 原本的樣子 */
+:where(html:not([data-theme="gold"])) {
 body { background: var(--wall); }
 #topbar, #pobbar { background: var(--panel); }
 .brand { font-size: 19px; letter-spacing: 0; color: var(--ink); }
@@ -54,6 +56,16 @@ body #tab-lootfilter .lf-btn { border-color: transparent; border-radius: 999px; 
 .up-kind::before { content: none; }
 .up-ic { width: 40px; height: 40px; background: url(icons-cute.png) 0 0 / 240px 320px no-repeat; justify-self: center; }
 .up-row { grid-template-columns: 52px minmax(0, 1fr) 130px auto; }
+.group[data-group="屬性"] .gt::before { background-position: -100px -60px; }
+.group[data-group="攻擊"] .gt::before { background-position: 0px 0px; }
+.group[data-group="生命"] .gt::before { background-position: -100px 0px; }
+.group[data-group="能量護盾"] .gt::before { background-position: -20px -20px; }
+.group[data-group="魔力"] .gt::before { background-position: 0px -20px; }
+.group[data-group="抗性"] .gt::before { background-position: -40px -40px; }
+.group[data-group="防禦"] .gt::before { background-position: 0px -40px; }
+.group[data-group="承受能力"] .gt::before { background-position: -60px 0px; }
+.group[data-group="其他"] .gt::before { background-position: -80px -140px; }
+}
 
 /* 大家在盯什麼 */
 .fr { margin: 0 0 18px; }
@@ -77,16 +89,6 @@ body #tab-lootfilter .lf-btn { border-color: transparent; border-radius: 999px; 
 .fr-foot > span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
 .fr-foot button { margin-left: auto; }
 .fr-foot .fr-cur { width: 16px; height: 16px; background-size: 96px 32px; vertical-align: -3px; } .fr-foot .fr-cur.chaos { background-position: -80px 0; } .fr-foot .fr-cur.divine { background-position: -48px -16px; }
-.group[data-group="屬性"] .gt::before { background-position: -100px -60px; }
-.group[data-group="攻擊"] .gt::before { background-position: 0px 0px; }
-.group[data-group="生命"] .gt::before { background-position: -100px 0px; }
-.group[data-group="能量護盾"] .gt::before { background-position: -20px -20px; }
-.group[data-group="魔力"] .gt::before { background-position: 0px -20px; }
-.group[data-group="抗性"] .gt::before { background-position: -40px -40px; }
-.group[data-group="防禦"] .gt::before { background-position: 0px -40px; }
-.group[data-group="承受能力"] .gt::before { background-position: -60px 0px; }
-.group[data-group="其他"] .gt::before { background-position: -80px -140px; }
-
 /* ---------- 三款配色（theme.js 切換 <html data-theme>） ---------- */
 /* 蘇打汽水：粗線框＋硬陰影的貼紙感 */
 [data-theme="soda"] {--ink:#1f3a5f;--ink2:#52708f;--rule:#a9cfe4;--accent:#2f9bd6;--accent-ink:#0f6ea6;--wall:#cfeefa}
@@ -113,6 +115,11 @@ body #tab-lootfilter .lf-btn { border-color: transparent; border-radius: 999px; 
 [data-theme="techo"] .up-row {border-radius:4px;box-shadow:0 2px 0 rgb(50 80 50/.12)}
 [data-theme="techo"] .site.active, [data-theme="techo"] button.primary {background:var(--accent-ink)}
 
+/* 暗金：最早的樣子（深底、淡金字、微軟正黑體） */
+[data-theme="gold"] { color-scheme: dark; --ink: #e6dfd0; --ink2: #9a9182; --rule: #3a3226; --accent: #8c7442; --accent-ink: #d8b870; --accent-soft: #2e271c; --pop: #d8b870; --pop-ink: #221a08; --wall: #17140f; --radius: 6px; font-family: "Microsoft JhengHei UI", "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", sans-serif; }
+[data-theme="gold"] .tree-side, [data-theme="gold"] .tree-wrap dialog { color-scheme: dark; }
+[data-theme="gold"] .up-ic { display: none; }
+
 /* 換顏色 */
 #themes { margin-left: auto; display: flex; align-items: center; gap: 6px; }
 #themes button { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px 3px 5px; font-size: 13px; }
@@ -120,14 +127,17 @@ body #tab-lootfilter .lf-btn { border-color: transparent; border-radius: 999px; 
 #themes [data-t="soda"] { --dot: linear-gradient(135deg, #5cc4ee 50%, #ff7f66 50%); }
 #themes [data-t="sakura"] { --dot: linear-gradient(135deg, #f7a8bf 50%, #a5d8b4 50%); }
 #themes [data-t="techo"] { --dot: linear-gradient(135deg, #7bb661 50%, #ffc98a 50%); }
+#themes [data-t="gold"] { --dot: linear-gradient(135deg, #2b251b 50%, #d8b870 50%); }
 #themes button[aria-pressed="true"] { border-color: var(--ink); font-weight: bold; }
 @media (max-width: 800px) {
   #themes button { font-size: 0; gap: 0; padding: 4px; }
   .fr-list { grid-template-columns: minmax(0, 1fr); }
+  :where(html:not([data-theme="gold"])) {
   .up-head { margin: 10px 12px 0; }
   .up-list { padding: 0 12px; }
   .up-row { grid-template-columns: 40px minmax(0, 1fr) auto; padding: 10px 12px 10px 8px; }
   .up-ic { width: 40px; height: 40px; }
+  }
 }
 .tree-help, .tree-wait { color: #b9b09f; }
 [data-theme] .tree-wrap { background: #0e0d0b; }

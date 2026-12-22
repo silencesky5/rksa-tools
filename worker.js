@@ -2,7 +2,7 @@
 // Messages in:  { type: 'call', line }           (one JSON request line, same as pob-lua.exe stdin)
 // Messages out: { type: 'line', line } | { type: 'log', text } | { type: 'progress', text }
 /* global PobLua, importScripts */
-importScripts('pob-lua.js?v=293cd54ba1');
+importScripts('pob-lua.js?v=46027e4631');
 
 const post = (m) => self.postMessage(m);
 const dirOf = (p) => '/pob/' + (p.includes('/') ? p.replace(/\/[^/]*$/, '') : '');
@@ -39,8 +39,8 @@ function sendLines(text) {
   try {
     post({ type: 'progress', text: '下載計算資料…' });
     const [core, lazy] = await Promise.all([
-      gunzip('data/core.bin.gz?v=293cd54ba1'),
-      fetch('data/lazy.json?v=293cd54ba1').then((r) => r.json()),
+      gunzip('data/core.bin.gz?v=46027e4631'),
+      fetch('data/lazy.json?v=46027e4631').then((r) => r.json()),
     ]);
     const M = await PobLua({
       print: (t) => post({ type: 'log', text: t + '\n' }),

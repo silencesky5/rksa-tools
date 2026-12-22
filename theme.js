@@ -1,6 +1,6 @@
-// 三款亮色外觀：蘇打／櫻花／手帳。在 <head> 直接載入（不 defer），畫面出來前就套好，才不會閃一下
+// 外觀：蘇打／櫻花／手帳／暗金（最早的樣子）。在 <head> 直接載入（不 defer），畫面出來前就套好，才不會閃一下
 (function () {
-  const THEMES = [['soda', '蘇打'], ['sakura', '櫻花'], ['techo', '手帳']];
+  const THEMES = [['soda', '蘇打'], ['sakura', '櫻花'], ['techo', '手帳'], ['gold', '暗金']];
   const KEY = 'rksaTheme';
   const root = document.documentElement;
   let cur = 'soda';
