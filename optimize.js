@@ -48,7 +48,7 @@
         const diff = (x.after || 0) - (x.before || 0);
         const pct = x.before > 0 ? diff / x.before * 100 : 0;
         const note = !x.added ? `（${diff > 0.5 ? '提升不到 0.1%' : '沒有更好的組合'}，未加入）` : x.wasLocked ? '（原物品已汙染，需同底材重做）' : '';
-        return `<div>${escapeHtml(x.label)}：DPS ${fmt(x.before)} → ${fmt(x.after)} <span style="color:${diff > 0.5 ? 'var(--good, #70ff70)' : 'var(--muted)'}">${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%</span> <span class="muted">${note}</span></div>`;
+        return `<div>${escapeHtml(x.label)}：DPS ${fmt(x.before)} → ${fmt(x.after)} <span style="color:${diff > 0.5 ? 'var(--good)' : 'var(--muted)'}">${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%</span> <span class="muted">${note}</span></div>`;
       }).join('') + (r.added ? `<div style="margin-top:6px">已把 ${r.added} 件加入裝備清單（未裝備）。點清單裡的物品可以看到裝上後的變化。</div>` : '');
       if (r.added) document.dispatchEvent(new CustomEvent('tabshown', { detail: 'items' }));
     } catch (e) {

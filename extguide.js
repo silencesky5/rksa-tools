@@ -11,15 +11,15 @@
 
   document.head.insertAdjacentHTML('beforeend', `<style>
     .xg-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 8px 0 12px; padding: 8px 12px; border: 1px solid #b8862f; border-radius: 8px; background: rgba(240,168,48,.10); font-size: 13px; }
-    .xg-bar b { color: #f0c060; }
+    .xg-bar b { color: light-dark(#7f5d04, #f0c060); }
     .xg-bar .xg-grow { flex: 1; min-width: 200px; }
     .xg-bar.xg-alert { border: 2px solid #f05252; background: rgba(240,82,82,.12); font-size: 14px; padding: 10px 14px; }
-    .xg-bar code { background: rgba(255,255,255,.08); padding: 1px 6px; border-radius: 4px; user-select: all; }
-    .xg-bar.xg-alert b { color: #ff8a8a; }
-    #xgToast { position: fixed; right: 16px; bottom: 40px; z-index: 50; max-width: 380px; padding: 12px 14px; border: 1px solid #b8862f; border-radius: 10px; background: #1d1912; box-shadow: 0 6px 20px rgba(0,0,0,.5); font-size: 13px; line-height: 1.5; }
+    .xg-bar code { background: light-dark(rgb(var(--shade) / .08), rgba(255,255,255,.08)); padding: 1px 6px; border-radius: 4px; user-select: all; }
+    .xg-bar.xg-alert b { color: light-dark(#a5393e, #ff8a8a); }
+    #xgToast { position: fixed; right: 16px; bottom: 40px; z-index: 50; max-width: 380px; padding: 12px 14px; border: 1px solid #b8862f; border-radius: 10px; background: light-dark(var(--paper), #1d1912); box-shadow: 0 6px 20px light-dark(rgb(var(--shade) / 0.17), rgba(0,0,0,.5)); font-size: 13px; line-height: 1.5; }
     #xgToast .xg-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
     #xgDialog ol { padding-left: 22px; line-height: 1.8; margin: 8px 0; }
-    #xgDialog code { background: rgba(255,255,255,.08); padding: 1px 6px; border-radius: 4px; user-select: all; }
+    #xgDialog code { background: light-dark(rgb(var(--shade) / .08), rgba(255,255,255,.08)); padding: 1px 6px; border-radius: 4px; user-select: all; }
     #xgDialog a { color: var(--gold); }
     #xgDialog .xg-note { font-size: 12px; opacity: .8; margin: 6px 0; }
   </style>`);

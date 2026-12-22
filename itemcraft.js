@@ -2,7 +2,7 @@
 (function () {
   const App = window.App;
   const $ = (id) => document.getElementById(id);
-  const RARITY = { NORMAL: '#c8c8c8', MAGIC: '#8888ff', RARE: '#ffff77' };
+  const RARITY = { NORMAL: ink('#c8c8c8'), MAGIC: ink('#8888ff'), RARE: ink('#ffff77') };
 
   document.body.insertAdjacentHTML('beforeend', `
     <dialog id="icNewDialog">
@@ -96,7 +96,7 @@
   async function render() {
     const s = await App.call('itemcraft.state');
     if (!s.open) return;
-    $('icHead').innerHTML = `${editing ? '編輯' : '製作'}：<span style="color:${RARITY[s.rarity] || '#e6dfd0'}">${escapeHtml(s.name)}</span> <span class="muted small">${escapeHtml(s.base)}</span>`;
+    $('icHead').innerHTML = `${editing ? '編輯' : '製作'}：<span style="color:${RARITY[s.rarity] || ink('#e6dfd0')}">${escapeHtml(s.name)}</span> <span class="muted small">${escapeHtml(s.base)}</span>`;
     let extra = '';
     if (s.quality != null) extra += `<label class="muted">品質 <input id="icQuality" type="number" min="0" max="30" value="${s.quality}" style="width:60px"></label>`;
     if (s.canInfluence) {

@@ -847,8 +847,8 @@
       const s = socketInfo(n.id);
       html += `<div class="tt-line small">${s ? (s.alloc ? '已點的插槽' : '沒點的插槽') + (s.jewel ? '・目前：' + esc(s.jewel) : '') : ''}</div><div class="tt-line muted small">${n.id === curSocket() ? '目前選的插槽' : '點一下改用這個插槽'}</div>`;
     } else if (p) {
-      if (p.newName) html += `<div class="tt-line">→ <b style="color:#d0b8ff">${esc(p.newName)}</b></div>`;
-      html += '<div class="tt-sep"></div>' + (p.added.length ? p.added.map((l) => `<div class="tt-line" style="color:#8888ff">${esc(l)}</div>`).join('') : '<div class="tt-line muted">（沒有變化）</div>');
+      if (p.newName) html += `<div class="tt-line">→ <b style="color:${ink('#d0b8ff')}">${esc(p.newName)}</b></div>`;
+      html += '<div class="tt-sep"></div>' + (p.added.length ? p.added.map((l) => `<div class="tt-line" style="color:${ink('#8888ff')}">${esc(l)}</div>`).join('') : '<div class="tt-line muted">（沒有變化）</div>');
       html += `<div class="tt-line muted small">${p.alloc ? '你已點這個天賦' : '你沒點這個天賦'}${p.dist && !p.alloc ? '・還要 ' + p.dist + ' 點才接得到' : ''}</div>`;
       if (p.kind === 'notable') html += '<div class="tt-line muted small">點一下：指定這一格的反查條件</div>';
     } else {

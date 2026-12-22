@@ -11,7 +11,7 @@
   const page = $('tab-notes');
   page.innerHTML = `
     <div class="items-toolbar">
-      ${COLORS.map(([n, c]) => `<button class="small" data-color="${c}" style="color:${c === '^7' ? '#c8c8c8' : '#' + c.slice(2)}">${n}</button>`).join('')}
+      ${COLORS.map(([n, c]) => `<button class="small" data-color="${c}" style="color:${c === '^7' ? ink('#c8c8c8') : ink('#' + c.slice(2))}">${n}</button>`).join('')}
       <span class="muted small">選取文字再按顏色；^ 加顏色碼的寫法和舊 POB 相同。</span>
     </div>
     <div class="notes-layout">

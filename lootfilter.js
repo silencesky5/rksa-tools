@@ -683,19 +683,19 @@
     #tab-lootfilter .lf-chips { display: flex; flex-wrap: wrap; gap: 5px; }
     #tab-lootfilter .lf-chip { display: inline-flex; align-items: center; gap: 4px; background: var(--panel2); border: 1px solid var(--line); border-radius: 999px; padding: 2px 4px 2px 8px; font-size: 13px; }
     #tab-lootfilter .lf-chip[draggable] { cursor: grab; }
-    #tab-lootfilter .lf-chip.bad { border-color: #ff5050; color: #ff9a9a; text-decoration: line-through; }
+    #tab-lootfilter .lf-chip.bad { border-color: #ff5050; color: light-dark(#9c4245, #ff9a9a); text-decoration: line-through; }
     #tab-lootfilter { position: relative; }
     #tab-lootfilter .lf-move { position: absolute; z-index: 40; width: 230px; max-height: 320px; overflow-y: auto; background: var(--panel); border: 1px solid var(--gold); border-radius: 8px; padding: 6px; display: flex; flex-direction: column; gap: 4px; box-shadow: 0 6px 20px #000a; }
     #tab-lootfilter .lf-move[hidden] { display: none; }
     #tab-lootfilter .lf-move button { text-align: left; border: 1px solid var(--line); border-left: 5px solid var(--c); background: var(--panel2); color: var(--text); border-radius: 5px; padding: 4px 8px; cursor: pointer; }
     #tab-lootfilter .lf-move button:hover { background: color-mix(in srgb, var(--c) 25%, var(--panel2)); }
-    #tab-lootfilter .lf-warn { background: #4a3500; border: 1px solid #ffb020; color: #ffd36a; border-radius: 6px; padding: 5px 10px; font-weight: 700; font-size: 13px; }
-    #tab-lootfilter .lf-okmsg { background: #123a1e; border: 1px solid #3ee05a; color: #8ff0a4; border-radius: 6px; padding: 5px 10px; font-size: 13px; }
+    #tab-lootfilter .lf-warn { background: light-dark(#f6e6c7, #4a3500); border: 1px solid #ffb020; color: light-dark(#7c5f09, #ffd36a); border-radius: 6px; padding: 5px 10px; font-weight: 700; font-size: 13px; }
+    #tab-lootfilter .lf-okmsg { background: light-dark(#d3f1d9, #123a1e); border: 1px solid #3ee05a; color: light-dark(#157738, #8ff0a4); border-radius: 6px; padding: 5px 10px; font-size: 13px; }
     #tab-lootfilter .lf-badge { float: right; background: #ffb020; color: #1a1000; border-radius: 999px; padding: 0 7px; font-size: 12px; font-weight: 800; }
     #tab-lootfilter .lf-chip.dragging { opacity: .4; }
     #tab-lootfilter .lf-card.drop-on { outline: 3px dashed var(--gold); outline-offset: 2px; background: color-mix(in srgb, var(--c) 14%, var(--panel)); }
     #tab-lootfilter .lf-chip img { width: 18px; height: 18px; object-fit: contain; }
-    #tab-lootfilter .lf-chip button { background: transparent; border: 0; color: #ff9a9a; cursor: pointer; padding: 0 3px; font-size: 14px; }
+    #tab-lootfilter .lf-chip button { background: transparent; border: 0; color: light-dark(#9c4245, #ff9a9a); cursor: pointer; padding: 0 3px; font-size: 14px; }
     #tab-lootfilter .lf-add { position: relative; }
     #tab-lootfilter .lf-add input { width: 200px; }
     #tab-lootfilter .lf-sugg { position: absolute; z-index: 30; top: 100%; left: 0; width: 280px; max-height: 260px; overflow-y: auto; background: var(--panel); border: 1px solid var(--gold); border-radius: 6px; }

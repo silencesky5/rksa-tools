@@ -4,7 +4,7 @@
   const page = $('tab-cards');
   if (!page) return;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const CLS = { unique: '#af6025', currency: '#aa9e82', gem: '#1ba29b', rare: '#ffff77', magic: '#8888ff', white: '#c8c8c8', normal: '#c8c8c8', divination: '#7ac3e6' };
+  const CLS = { unique: ink('#af6025'), currency: ink('#aa9e82'), gem: ink('#1ba29b'), rare: ink('#ffff77'), magic: ink('#8888ff'), white: ink('#c8c8c8'), normal: ink('#c8c8c8'), divination: ink('#7ac3e6') };
   const KINDS = [
     { id: '', label: '全部' }, { id: 'unique', label: '傳奇' }, { id: 'currency', label: '通貨' },
     { id: 'gem', label: '寶石' }, { id: 'divination', label: '命運卡' }, { id: 'other', label: '其他' },

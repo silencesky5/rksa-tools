@@ -158,13 +158,20 @@
     const act = r.kind === 'tree' ? '<button class="primary" data-act="tree">在天賦樹上看</button>'
       : trade() ? `<button data-act="price"${p && p.busy ? ' disabled' : ''}>${p && p.busy ? '查詢中' : '查價'}</button><button class="primary" data-act="market">去市集</button>`
         : r.kind === 'gem' ? '<button data-act="skills">到技能頁換</button>' : '';
-    return `<li class="up-row" data-id="${esc(r.id)}">
+    return `<li class="up-row" data-id="${esc(r.id)}"><i class="up-ic" style="${iconPos(r)}"></i>
       <div class="up-what"><strong>${esc(what(r))}</strong><span class="up-kind">${KIND[r.kind]}${r.kind === 'gear' ? '・' + esc(r.name) : ''}</span><p>${main}</p></div>
       <div class="up-gain"><b>+${r.pct.toFixed(1)}%</b>${side ? `<span>${side}</span>` : ''}</div>
       <div class="up-act">${act}</div>
       ${p && !p.busy ? `<div class="up-price">${p.err ? esc(p.err) : p.text}</div>` : ''}
       ${more.length ? `<details${open ? ' open' : ''}><summary>詳細</summary>${more.join('')}</details>` : ''}
     </li>`;
+  }
+
+  // 圖示：icons-cute.png 的格子編號（6 欄）
+  const SLOT_ICON = { 'Weapon 1': 0, 'Weapon 2': 13, Helmet: 37, 'Body Armour': 38, Gloves: 39, Boots: 40, Amulet: 41, 'Ring 1': 42, 'Ring 2': 42, Belt: 43 };
+  function iconPos(r) {
+    const n = r.kind === 'tree' ? 20 : r.kind === 'gear' ? SLOT_ICON[r.id.slice(5)] ?? 18 : 19;
+    return `background-position:${-(n % 6) * 40}px ${-Math.floor(n / 6) * 40}px`;
   }
 
   // ---------- 市集 ----------

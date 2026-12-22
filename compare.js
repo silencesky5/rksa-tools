@@ -2,7 +2,7 @@
 (function () {
   const App = window.App;
   const $ = (id) => document.getElementById(id);
-  const RARITY = { NORMAL: '#c8c8c8', MAGIC: '#8888ff', RARE: '#ffff77', UNIQUE: '#af6025', RELIC: '#60c060' };
+  const RARITY = { NORMAL: ink('#c8c8c8'), MAGIC: ink('#8888ff'), RARE: ink('#ffff77'), UNIQUE: ink('#af6025'), RELIC: ink('#60c060') };
 
   const page = $('tab-compare');
   page.innerHTML = `
@@ -51,7 +51,7 @@
     if (!m) return '';
     const dps = m.dps - base.dps, pct = base.dps > 0 ? dps / base.dps * 100 : 0;
     const ehp = m.ehp - base.ehp;
-    const col = (v) => v > 0.5 ? 'var(--good, #70ff70)' : v < -0.5 ? 'var(--danger, #e05050)' : 'var(--muted)';
+    const col = (v) => v > 0.5 ? 'var(--good)' : v < -0.5 ? 'var(--danger, #e05050)' : 'var(--muted)';
     const res = ['fire', 'cold', 'lightning'].map((k, i) => {
       const d = m[k] - base[k];
       return d ? `<span style="color:${col(d)}">${['火', '冰', '電'][i]}${sign(d)}</span>` : '';
@@ -60,7 +60,7 @@
   }
 
   function nameHtml(i) {
-    return i ? `<span style="color:${RARITY[i.rarity] || '#e6dfd0'}">${escapeHtml(i.name)}</span><div class="muted small">${escapeHtml(i.base || '')}</div>` : '<span class="muted">（空）</span>';
+    return i ? `<span style="color:${RARITY[i.rarity] || ink('#e6dfd0')}">${escapeHtml(i.name)}</span><div class="muted small">${escapeHtml(i.base || '')}</div>` : '<span class="muted">（空）</span>';
   }
 
   async function loadList() {
@@ -79,8 +79,8 @@
     $('cmpTheirName').textContent = s.theirs.name || '對方';
     $('cmpSkills').textContent = `我：${s.mine.skill || '—'}　對方：${s.theirs.skill || '—'}`;
     $('cmpRows').innerHTML = s.rows.map((r) => r.gap ? '<tr class="gap"><td colspan="4"></td></tr>' :
-      `<tr><td>${pobColor((r.color || '') + r.label, '#c8c8c8')}</td><td class="num">${escapeHtml(r.mine)}</td><td class="num" style="color:#e0b060">${escapeHtml(r.theirs)}</td>
-       <td class="num" style="color:${r.diff ? (r.better ? 'var(--good, #70ff70)' : 'var(--danger, #e05050)') : ''}">${r.diff ? escapeHtml(r.diff) + (r.pct != null ? ` <span class="small">(${sign(r.pct, 1)}%)</span>` : '') : ''}</td></tr>`).join('');
+      `<tr><td>${pobColor((r.color || '') + r.label, '#c8c8c8')}</td><td class="num">${escapeHtml(r.mine)}</td><td class="num" style="color:${ink('#e0b060')}">${escapeHtml(r.theirs)}</td>
+       <td class="num" style="color:${r.diff ? (r.better ? 'var(--good)' : 'var(--danger, #e05050)') : ''}">${r.diff ? escapeHtml(r.diff) + (r.pct != null ? ` <span class="small">(${sign(r.pct, 1)}%)</span>` : '') : ''}</td></tr>`).join('');
   }
 
   async function loadItems() {
@@ -153,7 +153,7 @@
     if (!m) return '';
     const d = m.dps - base.dps, pct = base.dps > 0 ? d / base.dps * 100 : (m.dps > 0 ? 100 : 0);
     const e = m.ehp - base.ehp;
-    const col = (v) => v > 0.5 ? 'var(--good, #70ff70)' : v < -0.5 ? 'var(--danger, #e05050)' : 'var(--muted)';
+    const col = (v) => v > 0.5 ? 'var(--good)' : v < -0.5 ? 'var(--danger, #e05050)' : 'var(--muted)';
     return `<b style="color:${col(pct)}">DPS ${sign(pct, 1)}%</b> <span class="muted small">(${fmt(m.dps)})</span><div class="small" style="color:${col(e)}">有效生命 ${sign(e)}</div>`;
   }
   const BLOCK_NOTE = { items: '物品給的技能會跟著換', tree: '含等級、職業、昇華', skills: '含主要技能', config: '含盜賊、萬神殿' };
@@ -168,7 +168,7 @@
     $('cmpBlocks').innerHTML = rows.map((b) => {
       const o = origById[b.id];
       const same = b.m && Math.abs(b.m.dps - r.base.dps) < 0.5 && Math.abs(b.m.ehp - r.base.ehp) < 0.5;
-      return `<tr><td><b>${escapeHtml(b.label)}</b><div class="muted small">${BLOCK_NOTE[b.id] || ''}${b.lostJewels ? `<br><span style="color:#e0b060">${b.id === 'tree' ? `你有 ${b.lostJewels} 顆珠寶在對方天賦沒有插槽` : `對方有 ${b.lostJewels} 顆珠寶在你的天賦沒有插槽`}</span>` : ''}</div></td>
+      return `<tr><td><b>${escapeHtml(b.label)}</b><div class="muted small">${BLOCK_NOTE[b.id] || ''}${b.lostJewels ? `<br><span style="color:${ink('#e0b060')}">${b.id === 'tree' ? `你有 ${b.lostJewels} 顆珠寶在對方天賦沒有插槽` : `對方有 ${b.lostJewels} 顆珠寶在你的天賦沒有插槽`}</span>` : ''}</div></td>
         <td>${same ? '<span class="muted small">一樣</span>' : deltaHtml(r.base, b.m, b.error)}</td>
         <td>${b.error || same ? '' : `<button class="small primary" data-apply="${b.id}">套用到我的 Build</button>`}</td>
         ${orig ? `<td>${o ? (o.m && Math.abs(o.m.dps - orig.base.dps) < 0.5 && Math.abs(o.m.ehp - orig.base.ehp) < 0.5 ? '<span class="muted small">一樣</span>' : deltaHtml(orig.base, o.m, o.error)) : ''}</td>

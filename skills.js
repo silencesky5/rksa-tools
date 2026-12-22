@@ -2,7 +2,7 @@
 (function () {
   const App = window.App;
   const $ = (id) => document.getElementById(id);
-  const GEM_COLOR = { str: '#e05030', dex: '#70ff70', int: '#7070ff' };
+  const GEM_COLOR = { str: ink('#e05030'), dex: ink('#70ff70'), int: ink('#7070ff') };
 
   const page = $('tab-skills');
   page.innerHTML = `
@@ -23,7 +23,7 @@
   const state = { groups: [], slots: [], sel: null };
 
   function gemName(g) {
-    return `<span style="color:${GEM_COLOR[g.color] || '#c8c8c8'}">${escapeHtml(g.name)}</span>`;
+    return `<span style="color:${GEM_COLOR[g.color] || ink('#c8c8c8')}">${escapeHtml(g.name)}</span>`;
   }
 
   // 部位圖示（slots.png，Scenario 生成；順序見 SLOT_ICON）。可在工具列關掉

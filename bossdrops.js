@@ -5,14 +5,14 @@
   const $ = (id) => document.getElementById(id);
   // 類型標籤的外框與字色（深色底）
   const TYPE_BG = {
-    傳奇: '#e08a3c', 珠寶: '#e08a3c', 藥劑: '#e08a3c', 地圖: '#d8a040',
-    通貨: '#e6c65a', 碎片: '#c8bfa0', 任務: '#6ee66e', 技能: '#3fd0c8', 卡片: '#8fd0f0',
-    野獸: '#b0b0b0', 屍體: '#b0b0b0', 普通: '#c8c8c8', 一般: '#c8c8c8',
+    傳奇: ink('#e08a3c'), 珠寶: ink('#e08a3c'), 藥劑: ink('#e08a3c'), 地圖: ink('#d8a040'),
+    通貨: ink('#e6c65a'), 碎片: ink('#c8bfa0'), 任務: ink('#6ee66e'), 技能: ink('#3fd0c8'), 卡片: ink('#8fd0f0'),
+    野獸: ink('#b0b0b0'), 屍體: ink('#b0b0b0'), 普通: ink('#c8c8c8'), 一般: ink('#c8c8c8'),
   };
   // 中文名稱的字色（和遊戲內稀有度顏色一致）
   const NAME_COLOR = {
-    傳奇: '#e08a3c', 珠寶: '#e08a3c', 藥劑: '#e08a3c', 地圖: '#e08a3c',
-    通貨: '#d6cba8', 碎片: '#d6cba8', 任務: '#4ae63a', 技能: '#1ba29b', 卡片: '#7ac3e6',
+    傳奇: ink('#e08a3c'), 珠寶: ink('#e08a3c'), 藥劑: ink('#e08a3c'), 地圖: ink('#e08a3c'),
+    通貨: ink('#d6cba8'), 碎片: ink('#d6cba8'), 任務: ink('#4ae63a'), 技能: ink('#1ba29b'), 卡片: ink('#7ac3e6'),
   };
   const SHEET = 'bossdrops.png';
 
@@ -65,8 +65,8 @@
   }
 
   function row(d, idx, q) {
-    const color = NAME_COLOR[d.type] || '#e6dfd0';
-    const tag = TYPE_BG[d.type] || '#b0b0b0';
+    const color = NAME_COLOR[d.type] || ink('#e6dfd0');
+    const tag = TYPE_BG[d.type] || ink('#b0b0b0');
     const baseZh = d.base && d.base !== d.name ? `<span class="bd-base">${escapeHtml(d.base)}</span>` : '';
     const en = [d.en, d.baseEn].filter(Boolean).join('・');
     const vars = realVariants(d);
@@ -141,7 +141,7 @@
     if (st.hover !== obj) return;
     let html = '';
     if (!r.unique) {
-      const color = isEntry ? '#d6cba8' : NAME_COLOR[obj.type] || '#e6dfd0';
+      const color = isEntry ? ink('#d6cba8') : NAME_COLOR[obj.type] || ink('#e6dfd0');
       html += `<div class="tt-line tt-title" style="color:${color}">${escapeHtml(obj.name)}</div>`;
       if (obj.en) html += `<div class="tt-line muted">${escapeHtml(obj.en)}</div>`;
       if (r.lines.length) html += '<div class="tt-sep"></div>' + tooltipHtml(r.lines);
@@ -151,7 +151,7 @@
     }
     const vars = realVariants(obj);
     const extra = [obj.note, vars ? '種類：' + vars.join('、') : ''].filter(Boolean);
-    if (extra.length) html += '<div class="tt-sep"></div>' + extra.map((t) => `<div class="tt-line" style="color:#d8b870">${escapeHtml(t)}</div>`).join('');
+    if (extra.length) html += '<div class="tt-sep"></div>' + extra.map((t) => `<div class="tt-line" style="color:${ink('#d8b870')}">${escapeHtml(t)}</div>`).join('');
     tip.innerHTML = html;
     tip.hidden = false;
     placeTip(ev);

@@ -2,7 +2,7 @@
 (function () {
   const App = window.App;
   const $ = (id) => document.getElementById(id);
-  const RARITY = ['#c8c8c8', '#8888ff', '#ffff77'];
+  const RARITY = [ink('#c8c8c8'), ink('#8888ff'), ink('#ffff77')];
 
   const page = $('tab-craft');
   page.innerHTML = `
@@ -81,7 +81,7 @@
     const it = s.item;
     if (it) {
       $('crModsHead').innerHTML = `<span style="color:${RARITY[it.rarity]}">${escapeHtml(it.rarityLabel)}物品</span> <span class="muted small">前綴 ${it.prefixes}/${it.max}　後綴 ${it.suffixes}/${it.max}</span>`;
-      $('crMods').innerHTML = it.mods.map((m) => `<div class="craft-mod"><span class="muted small">${escapeHtml(m.tag)}</span><div>${m.lines.map((l) => `<div style="color:#8888ff">${escapeHtml(l)}</div>`).join('')}</div></div>`).join('') ||
+      $('crMods').innerHTML = it.mods.map((m) => `<div class="craft-mod"><span class="muted small">${escapeHtml(m.tag)}</span><div>${m.lines.map((l) => `<div style="color:${ink('#8888ff')}">${escapeHtml(l)}</div>`).join('')}</div></div>`).join('') ||
         '<div class="muted small">沒有詞綴。用右邊的通貨開始製作。</div>';
       $('crCard').innerHTML = s.card ? tooltipHtml(s.card) : `<div class="warn">${escapeHtml(s.cardError || '')}</div>`;
     }
@@ -106,7 +106,7 @@
   function renderEssence() {
     const e = st.s.essences.find((x) => x.k === $('crEssence').value);
     $('crUseEss').disabled = !e || !!e.err;
-    $('crEssInfo').innerHTML = e ? e.lines.map((l) => `<div style="color:#8888ff">${escapeHtml(l)}</div>`).join('') +
+    $('crEssInfo').innerHTML = e ? e.lines.map((l) => `<div style="color:${ink('#8888ff')}">${escapeHtml(l)}</div>`).join('') +
       `<div class="muted">${escapeHtml(e.note)}</div>` + (e.err ? `<div class="warn">${escapeHtml(e.err)}</div>` : '') : '';
   }
 
@@ -115,7 +115,7 @@
     const side = (pre) => {
       const rows = r.rows.filter((x) => x.pre === pre);
       return `<div class="sub-head">${pre ? '前綴' : '後綴'} <span class="muted small">（${rows.length} 種，機率＝同一邊的權重比例）</span></div>` +
-        rows.map((x) => `<div class="pool-row"><span class="pct">${x.pct.toFixed(1)}%</span><span class="muted">T${x.tier}/${x.tiers}</span><span style="color:${x.have ? '#7fd87f' : '#8888ff'}">${escapeHtml(x.text)}</span></div>`).join('');
+        rows.map((x) => `<div class="pool-row"><span class="pct">${x.pct.toFixed(1)}%</span><span class="muted">T${x.tier}/${x.tiers}</span><span style="color:${x.have ? ink('#7fd87f') : ink('#8888ff')}">${escapeHtml(x.text)}</span></div>`).join('');
     };
     $('crPool').innerHTML = side(true) + side(false);
   }

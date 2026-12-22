@@ -5,6 +5,21 @@
     5: '#ff00ff', 6: '#00ffff', 7: '#e6dfd0', 8: '#9a9182', 9: '#6e675c',
   };
 
+  // 遊戲顏色是給深底看的；亮底時換成同色相的深色。回傳 light-dark()，由所在區塊的 color-scheme 決定用哪個
+  const inkCache = {};
+  function ink(hex) {
+    if (!/^#[0-9a-fA-F]{6}$/.test(hex)) return hex;
+    if (inkCache[hex]) return inkCache[hex];
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    if (max - min < 0.17) return (inkCache[hex] = `light-dark(var(${max > 0.65 ? '--ink' : '--ink2'}), ${hex})`);
+    const lum = (k) => [r, g, b].map((v) => { v *= k; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
+    let k = 1;
+    while (k > 0.2 && 1.05 / (lum(k) + 0.05) < 5) k -= 0.02;
+    const dark = '#' + [r, g, b].map((v) => Math.round(v * k * 255).toString(16).padStart(2, '0')).join('');
+    return (inkCache[hex] = `light-dark(${dark}, ${hex})`);
+  }
+
   function escapeHtml(s) {
     return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
@@ -21,7 +36,7 @@
     const flush = (end) => {
       const part = text.slice(last, end);
       if (!part) return;
-      out += color ? `<span style="color:${color}">${escapeHtml(part)}</span>` : escapeHtml(part);
+      out += color ? `<span style="color:${ink(color)}">${escapeHtml(part)}</span>` : escapeHtml(part);
     };
     while ((m = re.exec(text))) {
       flush(m.index);
@@ -46,6 +61,7 @@
   }
 
   window.pobColor = pobColor;
+  window.ink = ink;
   window.tooltipHtml = tooltipHtml;
   window.stripColor = stripColor;
   window.escapeHtml = escapeHtml;

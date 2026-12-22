@@ -3,7 +3,7 @@
 (function () {
   const App = window.App;
   const $ = (id) => document.getElementById(id);
-  const RARITY = { NORMAL: '#c8c8c8', MAGIC: '#8888ff', RARE: '#ffff77', UNIQUE: '#af6025', RELIC: '#60c060' };
+  const RARITY = { NORMAL: ink('#c8c8c8'), MAGIC: ink('#8888ff'), RARE: ink('#ffff77'), UNIQUE: ink('#af6025'), RELIC: ink('#60c060') };
   const GROUP_ORDER = ['武器', '防具', '飾品', '藥劑', '移植', '柳條人', '珠寶', '其他'];
 
   const page = $('tab-items');
@@ -65,7 +65,7 @@
 
   function nameHtml(item) {
     if (!item) return '<span class="muted">（空）</span>';
-    return `<span style="color:${RARITY[item.rarity] || '#e6dfd0'}">${escapeHtml(item.name || '')}</span>`;
+    return `<span style="color:${RARITY[item.rarity] || ink('#e6dfd0')}">${escapeHtml(item.name || '')}</span>`;
   }
 
   function renderTooltip(box, lines) {
@@ -77,7 +77,7 @@
     }).join('');
   }
 
-  const itemColor = (i) => RARITY[i.rarity] || '#e6dfd0';
+  const itemColor = (i) => RARITY[i.rarity] || ink('#e6dfd0');
   const itemLabel = (i) => escapeHtml(i.name) + (i.base && i.base !== i.name ? '・' + escapeHtml(i.base) : '');
 
   function renderSlots() {
@@ -91,7 +91,7 @@
         const fits = state.items.filter((i) => i.fits.includes(s.slot));
         // 稀有度顏色畫在下拉選單本身（選到的那件）和每個選項上，一格只佔一行
         // zhTW: 自製下拉（原生 select 的選項沒有滑過事件），滑過選項就預覽左側數值與右側小卡
-        const selColor = s.item ? itemColor(s.item) : '#8a8170';
+        const selColor = s.item ? itemColor(s.item) : ink('#8a8170');
         const sel = state.selected && state.selected.slot === s.slot ? ' selected' : '';
         const flask = s.active !== undefined && s.active !== null
           ? `<input type="checkbox" class="flask-on" data-slot="${escapeHtml(s.slot)}" title="啟用"${s.active ? ' checked' : ''}>` : '';
@@ -113,7 +113,7 @@
       (i.copied ? '<span class="il-tag tag-copied" title="從比較對象複製來的">抄</span>' : '');
     $('itemListRows').innerHTML = state.list.length
       ? state.list.map((i) => `<div class="il-row${sel === i.id ? ' selected' : ''}${i.unused ? ' il-unused' : ''}" data-id="${i.id}"><span class="il-tags">${badges(i)}</span>${nameHtml(i)}` +
-        `${i.base && i.base !== i.name ? `<span style="color:${RARITY[i.rarity] || '#e6dfd0'}">・${escapeHtml(i.base)}</span>` : ''}</div>`).join('')
+        `${i.base && i.base !== i.name ? `<span style="color:${RARITY[i.rarity] || ink('#e6dfd0')}">・${escapeHtml(i.base)}</span>` : ''}</div>`).join('')
       : '<div class="muted small">沒有物品。</div>';
     $('btnListDel').disabled = !sel || !state.list.some((i) => i.id === sel);
   }
@@ -200,7 +200,7 @@
     const el = document.createElement('div');
     el.id = 'slotMenu';
     el.className = 'slot-menu';
-    el.innerHTML = [`<div class="sm-opt${cur === 0 ? ' current' : ''}" data-id="0" style="color:#8a8170">（空）</div>`].concat(fits.map((i) =>
+    el.innerHTML = [`<div class="sm-opt${cur === 0 ? ' current' : ''}" data-id="0" style="color:${ink('#8a8170')}">（空）</div>`].concat(fits.map((i) =>
       `<div class="sm-opt${cur === i.id ? ' current' : ''}" data-id="${i.id}" style="color:${itemColor(i)}">${itemLabel(i)}</div>`)).join('');
     const r = pick.getBoundingClientRect();
     el.style.left = r.left + 'px';
