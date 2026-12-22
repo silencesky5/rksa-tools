@@ -24,3 +24,25 @@
 .tr-seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-ink); font-weight: bold; }
 .game-credit { margin: 0 12px 0 auto; font-size: 12px; }
 @media (max-width: 800px) { .game-credit { display: none; } }
+/* 2 代：連續貼裝備 */
+#qpDialog { width: 940px; }
+#qpDialog h3 { margin: 0 0 12px; font-size: 22px; }
+.qp-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.qp-drop { display: grid; gap: 6px; padding: 24px 16px; text-align: center; border: 2px dashed var(--accent); border-radius: 14px; background: var(--accent-soft); color: var(--ink); }
+.qp-drop b { font-size: 18px; }
+.qp-drop span { color: var(--ink2); }
+.qp-msg { min-height: 24px; margin: 10px 2px; font-weight: bold; }
+.qp-msg.bad { color: var(--danger, #c0392b); }
+.qp-rows { list-style: none; margin: 0; padding: 0; max-height: 300px; overflow: auto; }
+.qp-rows li { padding: 7px 2px; border-top: 1px solid var(--line); }
+.qp-row { display: flex; align-items: center; gap: 8px; }
+.qp-row > span { flex: 1; min-width: 0; }
+.qp-count { margin-bottom: 8px; font-weight: bold; }
+.qp-slots { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-height: 420px; overflow: auto; }
+.qp-slot { padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; }
+.qp-slot small { display: block; color: var(--ink2); }
+.qp-slot.empty { border-style: dashed; text-align: left; }
+.qp-slot.new { border: 2px solid var(--accent); padding: 5px 9px; }
+.qp-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.qp-gap { flex: 1; }
+@media (max-width: 800px) { .qp-layout { grid-template-columns: 1fr; } }

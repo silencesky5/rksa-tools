@@ -26,7 +26,7 @@
 
   function startWorker() {
     ready = new Promise((r) => { readyResolve = r; });
-    worker = new Worker('worker.js?v=8a4a62a4a6&game=' + (window.RKSA_GAME || 1));
+    worker = new Worker('worker.js?v=fd9cfbe7d3&game=' + (window.RKSA_GAME || 1));
     worker.onmessage = (e) => {
       const m = e.data;
       if (m.type === 'line') onLine(m.line);
