@@ -4,12 +4,15 @@
   const UA = 'Path of Building zhTW';
   const SITES = [
     { name: 'Maxroll', re: /^https?:\/\/(?:www\.)?maxroll\.gg\/poe\/pob\/([\w-]+)\/?$/i, raw: (id) => `https://maxroll.gg/poe/api/pob/${id}` },
+    { name: 'Maxroll', re: /^https?:\/\/(?:www\.)?maxroll\.gg\/poe2\/pob\/([\w-]+)\/?$/i, raw: (id) => `https://maxroll.gg/poe2/api/pob/${id}` },
     { name: 'pob.codes', re: /^https?:\/\/(?:www\.)?pob\.codes\/(?:\w+\/)?([\w-]+)\/?$/i, raw: (id) => `https://api.pob.codes/${id}/raw` },
     { name: 'pobb.in', re: /^https?:\/\/(?:www\.)?pobb\.in\/([\w-]+)\/?(?:raw)?$/i, raw: (id) => `https://pobb.in/${id}/raw` },
     { name: 'poe.ninja', re: /^https?:\/\/(?:www\.)?poe\.ninja\/(?:poe1\/)?pob\/(\w+)\/?$/i, raw: (id) => `https://poe.ninja/poe1/pob/raw/${id}` },
+    { name: 'poe.ninja', re: /^https?:\/\/(?:www\.)?poe\.ninja\/poe2\/pob\/(\w+)\/?$/i, raw: (id) => `https://poe.ninja/poe2/pob/raw/${id}` },
     { name: 'Pastebin', re: /^https?:\/\/(?:www\.)?pastebin\.com\/(?:raw\/)?(\w+)\/?$/i, raw: (id) => `https://pastebin.com/raw/${id}` },
     { name: 'Rentry', re: /^https?:\/\/(?:www\.)?rentry\.co\/(\w+)\/?$/i, raw: (id) => `https://rentry.co/paste/${id}/raw` },
     { name: 'poedb', re: /^https?:\/\/(?:www\.)?poedb\.tw\/(?:\w+\/)?pob\/([\w-]+)\/?$/i, raw: (id) => `https://poedb.tw/pob/${id}/raw` },
+    { name: 'poe2db', re: /^https?:\/\/(?:www\.)?poe2db\.tw\/(?:\w+\/)?pob\/([\w-]+)\/?$/i, raw: (id) => `https://poe2db.tw/pob/${id}/raw` },
   ];
 
   // 網址 → { site, url }；不是認得的網址回傳 null

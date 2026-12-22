@@ -11,6 +11,12 @@
       <select id="trClass" title="職業"></select>
       <select id="trAscend" title="昇華"></select>
       <span id="trPoints" class="tr-points"></span>
+      <span id="trGame2" class="tr-choice" hidden>
+        <span class="muted small">屬性點給</span>
+        <span class="tr-seg" data-k="attribute"><button data-v="1">力量</button><button data-v="2">敏捷</button><button data-v="3">智慧</button></span>
+        <span class="muted small">配點給</span>
+        <span class="tr-seg" data-k="mode"><button data-v="0" title="兩組武器都有效">通用</button><button data-v="1" title="只有拿第 1 組武器時有效">武器 1</button><button data-v="2" title="只有拿第 2 組武器時有效">武器 2</button></span>
+      </span>
       <select id="trSpec" title="天賦配置"></select>
       <button id="trSpecs" title="新增、複製、改名、刪除天賦配置">管理配置</button>
       <button id="trImport">匯入</button>
@@ -36,7 +42,7 @@
         <div id="trPowerNote" class="muted small"></div>
       </div>
       <div id="trTip" class="tooltip tree-tip" hidden></div>
-      <div class="tree-help muted small">拖曳移動・滾輪縮放・點天賦配置／取消（會連同路徑）・點已配置的珠寶插槽換珠寶・右鍵屬性點／基石可刺青</div>
+      <div class="tree-help muted small">拖曳移動・滾輪縮放・點天賦配置／取消（會連同路徑）・點已配置的珠寶插槽換珠寶・${window.RKSA_GAME === 2 ? '右鍵已配置的屬性點，換成上面選的屬性' : '右鍵屬性點／基石可刺青'}</div>
     </div>
     <dialog id="jewelDialog">
       <h3 id="jdTitle">珠寶插槽</h3>
@@ -73,6 +79,7 @@
     hover: null, path: new Set(), pathAlloc: false, hits: new Set(), dirty: false, loadedFor: null,
     orig: null, // zhTW: 比較頁套用前的天賦點（Set），沒套用過是 null
     power: null, cmp: null, // zhTW: 節點強度 Map id → [id, 攻, 防]；比對的天賦點 Set
+    attrs: new Map(), sets: new Map(), // zhTW: 2 代：屬性點選了哪種（1 力 2 敏 3 智）、只屬於哪組武器
     tatDiff: new Map(), // zhTW: 刺青和套用前不一樣的點 id → { before, after }
   };
 
@@ -133,12 +140,26 @@
     $('trAscend').innerHTML = '<option value="0">（無昇華）</option>' + (cls ? cls.ascendancies.map((a) => `<option value="${a.id}"${a.id === state.ascendId ? ' selected' : ''}>${escapeHtml(a.name)}</option>`).join('') : '');
     const p = state.points;
     $('trPoints').innerHTML = `天賦點 <b class="${p.used > p.max ? 'bad' : ''}">${p.used}</b> / ${p.max}・昇華 <b class="${p.ascUsed > p.ascMax ? 'bad' : ''}">${p.ascUsed}</b> / ${p.ascMax}`;
+    // zhTW: 2 代：屬性點三選一、武器組天賦
+    $('trGame2').hidden = state.mode === undefined;
+    st.attrs = new Map(state.attributes || []);
+    st.sets = new Map(state.sets || []);
+    if (state.mode !== undefined) {
+      $('trPoints').innerHTML += `・武器組 <b class="${Math.max(p.set1, p.set2) > p.setMax ? 'bad' : ''}">${p.set1}｜${p.set2}</b> / ${p.setMax}`;
+      $('trGame2').querySelectorAll('.tr-seg').forEach((g) => g.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.v === state[g.dataset.k])));
+    }
     $('trSpec').innerHTML = specs.map((s) => `<option value="${s.id}"${s.active ? ' selected' : ''}>${escapeHtml(s.title)}</option>`).join('');
     $('trSpec').hidden = specs.length < 2;
     redraw();
     if (!$('trSide').hidden) { toolsPanel.refresh(); loadTools(); }
     else if (st.power || st.cmp) loadTools();
   }
+  $('trGame2').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-v]');
+    if (!b) return;
+    await App.call('tree.choice', { [b.parentElement.dataset.k]: +b.dataset.v });
+    await loadState();
+  });
   // zhTW: 節點強度（熱圖＋排行）與兩套天賦比對
   let toolSeq = 0;
   async function loadTools() {
@@ -203,6 +224,7 @@
     edge: '#3a352c', edgeAlloc: '#c9a85a', edgePath: '#6fae5c', edgeRemove: '#c05040',
     node: '#2a261f', nodeLine: '#5f574a', alloc: '#d8b870', allocLine: '#f0dca0',
     path: '#6fae5c', remove: '#c05040', diffAdd: '#4fd06a', diffDel: '#e05a4a', diffTat: '#5ac8ff', hit: '#40d0e0', keystone: '#8c7442', notable: '#7a6a4a',
+    attrs: [, '#d8574a', '#58b368', '#5a86e0'], sets: [, '#ff9d5c', '#5cd0ff'],
     mastery: '#3a3a44', socket: '#3c5068', jewel: '#5a8ad0', conquered: '#b070d0', tattoo: '#40c0b0', radius: 'rgba(216,184,112,.35)',
   };
 
@@ -282,6 +304,8 @@
       else if (n.t === 'Mastery') { fill = COL.mastery; line = '#55556a'; }
       else if (n.t === 'Socket') { fill = n.jw ? COL.jewel : COL.socket; line = '#7090b0'; }
       if (isAlloc) { fill = n.jw ? COL.jewel : COL.alloc; line = COL.allocLine; }
+      if (isAlloc && st.attrs.has(n.id)) fill = COL.attrs[st.attrs.get(n.id)];
+      if (isAlloc && st.sets.has(n.id)) line = COL.sets[st.sets.get(n.id)];
       if (diffOn()) { // zhTW: 套用後新增＝綠、套用前有現在拿掉＝紅
         if (isAlloc && !st.orig.has(n.id)) { fill = COL.diffAdd; line = '#c8ffd0'; }
         else if (!isAlloc && st.orig.has(n.id)) { fill = '#5a2620'; line = COL.diffDel; }
@@ -368,7 +392,7 @@
     if (!drag) return;
     const wasDrag = drag.moved;
     drag = null;
-    if (!wasDrag && ev.target === canvas) click(ev);
+    if (!wasDrag && ev.button === 0 && ev.target === canvas) click(ev); // zhTW: 右鍵是換屬性／刺青，不能順便取消配置
   });
   canvas.addEventListener('mousemove', (ev) => {
     const dpr = window.devicePixelRatio || 1;
@@ -513,6 +537,10 @@
     ev.preventDefault();
     const p = toTree(ev);
     const n = nodeAt(p.x, p.y);
+    if (n && n.attr && st.alloc.has(n.id)) { // zhTW: 2 代
+      await changed('換屬性', () => App.call('tree.setAttribute', { id: n.id, attribute: st.state.attribute }));
+      return;
+    }
     if (!n || !n.tok) return;
     hideTip();
     tattoo = await App.call('tree.tattooOptions', { id: n.id });

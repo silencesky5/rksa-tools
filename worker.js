@@ -2,8 +2,9 @@
 // Messages in:  { type: 'call', line }           (one JSON request line, same as pob-lua.exe stdin)
 // Messages out: { type: 'line', line } | { type: 'log', text } | { type: 'progress', text }
 /* global PobLua, importScripts */
-importScripts('pob-lua.js?v=46027e4631');
+importScripts('pob-lua.js?v=ec09367f73');
 
+const DATA = new URLSearchParams(self.location.search).get('game') === '2' ? 'data2' : 'data'; // 2 代 POB 的資料另外一包
 const post = (m) => self.postMessage(m);
 const dirOf = (p) => '/pob/' + (p.includes('/') ? p.replace(/\/[^/]*$/, '') : '');
 let callLua = null;
@@ -39,8 +40,8 @@ function sendLines(text) {
   try {
     post({ type: 'progress', text: '下載計算資料…' });
     const [core, lazy] = await Promise.all([
-      gunzip('data/core.bin.gz?v=46027e4631'),
-      fetch('data/lazy.json?v=46027e4631').then((r) => r.json()),
+      gunzip(DATA + '/core.bin.gz?v=ec09367f73'),
+      fetch(DATA + '/lazy.json?v=ec09367f73').then((r) => r.json()),
     ]);
     const M = await PobLua({
       print: (t) => post({ type: 'log', text: t + '\n' }),
@@ -49,7 +50,7 @@ function sendLines(text) {
     const FS = M.FS;
     const count = unpack(FS, core);
     // Big or rarely used files (old tree versions, timeless jewel tables) are downloaded only when Lua opens them
-    const base = new URL('data/files/', self.location.href).href;
+    const base = new URL(DATA + '/files/', self.location.href).href;
     for (const p of lazy) {
       lastPath = p;
       const dir = dirOf(p);

@@ -1,3 +1,4 @@
+if (window.RKSA_GAME !== 2) {
 // RKSA小工具 網頁版：沒裝 Chrome 擴充功能（web/extension）時的提醒與安裝導引（站長 12-08）
 // - 開網頁右下角提示一次（按「不再顯示」後不再出現）
 // - 「匯入台服角色」視窗、「市集提醒」頁上方各一條提示
@@ -94,3 +95,5 @@
   new MutationObserver(apply).observe(document.documentElement, { attributes: true, attributeFilter: ['data-pob-alert-ext', 'data-pob-alert-ext-dead'] }); // zhTW: 加 -dead
   window.ExtGuide = { open };
 })();
+
+}

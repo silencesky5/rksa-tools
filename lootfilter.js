@@ -1,3 +1,4 @@
+if (window.RKSA_GAME !== 2) {
 // POB 台服版 網頁版：物品過濾器編輯頁（只在網頁版載入，見 web/build.js）
 // 用中文分類勾「顯示/隱藏」、選顏色（含不透明度）/字體/音效（方向、自訂音檔、掉落聲）/小地圖圖示/光束，自動產生台服客戶端用的 .filter 檔。
 // 物品標籤可以拖到別的類別。每個類別可以改名（點標題），每個分類可以「＋ 新增類別」（自己取名、放物品名稱、選樣式，優先順序在自選必撿之後）。
@@ -1299,3 +1300,5 @@
 
   window.LootFilter = { BASES, moveItem, codeFromFilter, cfgFromRules, withSettings, generate, defaults, toCode, fromCode, get cfg() { return cfg; } };
 })();
+
+}

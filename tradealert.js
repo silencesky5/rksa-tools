@@ -1,3 +1,4 @@
+if (window.RKSA_GAME !== 2) {
 // POB 台服版 網頁版：市集上架提醒頁籤（只在網頁版載入，見 web/build.js）
 // 三種設定方式：輸入道具中文名稱從清單選（地圖、通貨、傳奇…）；貼物品文字（遊戲 Ctrl+C，或裝備頁「複製物品文字」）勾詞綴；
 // 或貼台服市集的搜尋網址。選好後會查目前市集最便宜的幾件（含圖示），設「低於多少（混沌石或神聖石）通知我」；已加入的提醒可以改價格與名稱。
@@ -1211,3 +1212,5 @@
   const leagues = () => api('GET', '/trade/leagues').then((r) => r.leagues);
   window.TradeAlert = { buildQuery, decodeTradeUrl, loadItems, tradeUrl, preview, leagues, api, extOn, ensureSubscribed, refreshList, baseUrl, page, tabBtn, alertPrice };
 })();
+
+}

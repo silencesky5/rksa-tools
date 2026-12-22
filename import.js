@@ -1,3 +1,4 @@
+if (window.RKSA_GAME !== 2) {
 // POB 台服版 新介面：台服角色匯入
 (function () {
   const App = window.App;
@@ -169,3 +170,5 @@
   });
   $('twDialog').addEventListener('click', (e) => { if (!e.target.closest('.tw-acc')) showHist(false); });
 })();
+
+}

@@ -54,9 +54,16 @@
     const b = e.target.closest('[data-i]');
     if (b) window.__open(App.state.builds[+b.dataset.i].path);
   });
+  const game2 = window.RKSA_GAME === 2; // 2 代沒有台服角色匯入，這格只收 Build 網址或分享碼
+  if (game2) {
+    $('upForm').parentElement.querySelector('h2').textContent = '貼上 Build，看先換哪一件';
+    $('upAccount').placeholder = 'Build 網址或分享碼（pobb.in、maxroll、poe.ninja…）';
+    $('upAccount').setAttribute('aria-label', 'Build 網址或分享碼');
+  }
   $('upForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const text = $('upAccount').value.trim();
+    if (game2) { if (text) App.importText(text); return; }
     $('btnTwImport').click();
     if (text) { $('twAccount').value = text; $('twLoad').click(); }
   });

@@ -26,7 +26,7 @@
 
   function startWorker() {
     ready = new Promise((r) => { readyResolve = r; });
-    worker = new Worker('worker.js?v=46027e4631');
+    worker = new Worker('worker.js?v=ec09367f73&game=' + (window.RKSA_GAME || 1));
     worker.onmessage = (e) => {
       const m = e.data;
       if (m.type === 'line') onLine(m.line);
@@ -37,7 +37,7 @@
   }
 
   // ---------- builds kept in IndexedDB ----------
-  const DB = 'pob-zhtw-web';
+  const DB = window.RKSA_GAME === 2 ? 'pob-zhtw-web-poe2' : 'pob-zhtw-web'; // 兩代的存檔分開放
   function db() {
     return new Promise((resolve, reject) => {
       const req = indexedDB.open(DB, 1);

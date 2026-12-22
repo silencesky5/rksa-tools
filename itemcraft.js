@@ -111,6 +111,13 @@
         ${a.slider ? `<div class="ic-slider"><input type="range" min="0" max="1000" value="${Math.round(a.slider.val * 1000)}" data-roll="${a.row}">
           <span class="muted small">${a.tier ? `T${a.tier}/${a.tiers}` : ''}</span></div>` : ''}
       </div>`).join('') : '<div class="muted small">普通物品沒有詞綴可以選；要詞綴請選魔法或稀有。</div>';
+    if (s.runes && s.runes.length) { // zhTW: 2 代：插槽放符文
+      $('icAffixes').innerHTML += s.runes.map((r) => `
+      <div class="ic-row">
+        <span class="muted small">符文 ${r.row}</span>
+        <select data-rune="${r.row}">${r.options.map((o) => opt(o.index, o.label, o.index === r.sel)).join('')}</select>
+      </div>`).join('');
+    }
     $('icTooltip').innerHTML = tooltipHtml(s.lines);
   }
 
@@ -121,6 +128,7 @@
   $('icAffixes').addEventListener('change', (e) => {
     const t = e.target;
     if (t.dataset.row) step(() => App.call('itemcraft.setAffix', { row: +t.dataset.row, index: +t.value }));
+    if (t.dataset.rune) step(() => App.call('itemcraft.setRune', { row: +t.dataset.rune, index: +t.value }));
     if (t.dataset.roll) step(() => App.call('itemcraft.setRoll', { row: +t.dataset.roll, val: +t.value / 1000 }));
   });
   $('icExtra').addEventListener('change', (e) => {

@@ -1,3 +1,4 @@
+if (window.RKSA_GAME !== 2) {
 // zhTW: 命運卡查詢（站長 12-08）：每張卡要幾張、換什麼、在哪些地圖掉。資料在 cards-data.js（ui/tools/cardsData.js 產生），第一次打開才載入。
 (function () {
   const $ = (id) => document.getElementById(id);
@@ -83,3 +84,5 @@
     if (e.detail === 'cards') { load(); if (decodeURIComponent(location.hash) !== '#命運卡') history.replaceState(null, '', '#命運卡'); }
   });
 })();
+
+}

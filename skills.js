@@ -125,6 +125,7 @@
   function imbuedHtml(g) {
     const im = g.imbued;
     if (!im) return '';
+    if (window.RKSA_GAME === 2) return ''; // 2 代沒有注能
     const cur = im.name ? `${gemName({ name: im.name, color: im.color, support: true })}<button class="x" id="imClear" title="拿掉注能">✕</button>` : '<span class="muted">（無）</span>';
     return `<div class="sk-imbued"><span class="im-label">注能輔助</span>${cur}
       ${im.can ? `<span class="gem-add im-add"><input id="imSearch" placeholder="輸入輔助寶石名稱…" autocomplete="off"><div id="imResults" class="gem-results" hidden></div></span>` : `<span class="muted small">${escapeHtml(im.reason || '')}</span>`}</div>`;

@@ -1,3 +1,4 @@
+if (window.RKSA_GAME !== 2) {
 // POB 台服版 新介面：製作頁（規則和舊介面的製作頁、製裝網站相同）
 (function () {
   const App = window.App;
@@ -172,3 +173,5 @@
   document.addEventListener('tabshown', (e) => { if (e.detail === 'craft') { load(); loadEquipped(); } });
   App.onBuildChanged.push(() => { if (!page.hidden) { load(); loadEquipped(); } });
 })();
+
+}

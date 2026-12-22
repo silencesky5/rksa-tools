@@ -1,3 +1,4 @@
+if (window.RKSA_GAME !== 2) {
 // zhTW: 軍團珠寶頁（站長 12-09）：選珠寶、人名、號碼、插槽，在天賦樹上直接看範圍內每個天賦變成什麼；
 // 反查：指定「範圍內必定出現什麼」，找出符合的號碼。計算都在 Lua（src/Api/MethodsLegion.lua），這裡只負責畫。
 (function () {
@@ -901,3 +902,5 @@
 
   window.__legion = { st, view, reload: () => { st.loadedFor = null; return load(true); } }; // tests
 })();
+
+}

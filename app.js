@@ -328,7 +328,9 @@
   $('codeDialog').addEventListener('close', async () => {
     if ($('codeDialog').returnValue !== 'ok') return;
     const code = $('codeInput').value.trim();
-    if (!code) return;
+    if (code) await importText(code);
+  });
+  async function importText(code) {
     await busy('匯入', async () => {
       await call('build.importCode', { code: await window.pob.resolveCode(code) });
       state.file = null; // not saved anywhere yet
@@ -336,7 +338,7 @@
     });
     renderBuildList();
     buildOpened();
-  });
+  }
   $('btnExportCode').addEventListener('click', async () => {
     const r = await busy('產生匯出碼', () => call('build.exportCode'));
     await navigator.clipboard.writeText(r.code);
@@ -368,7 +370,7 @@
   window.pob.onLog((text) => console.log('[lua]', text.trimEnd()));
 
   window.__open = openFile; // used by test/snapshot.js
-  window.App = { call, busy, toast, refreshPanel, showPanel: renderStats, state, onBuildChanged: [] };
+  window.App = { importText, call, busy, toast, refreshPanel, showPanel: renderStats, state, onBuildChanged: [] };
   loadBuildList();
   window.pob.call('ping').then(() => setStatus('計算程序已就緒')).catch(() => {});
 })();
